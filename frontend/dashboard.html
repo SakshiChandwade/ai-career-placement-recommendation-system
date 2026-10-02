@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Learning Roadmap</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+        
+        h1 {
+            color: #183b70;
+        }
+        
+        select,
+        button {
+            padding: 12px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin: 8px 5px 8px 0;
+        }
+        
+        button {
+            background: #183b70;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .stage {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            border-left: 5px solid #3478c5;
+            box-shadow: 0 2px 8px #00000010;
+        }
+        
+        .stage h3 {
+            color: #183b70;
+            margin-top: 0;
+        }
+        
+        .error {
+            color: #b42318;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Career Learning Roadmap</h1>
+        <p>
+            Choose your target career to view your personalized learning path.
+        </p>
+
+        <label for="career">Target Career:</label>
+
+        <select id="career">
+            <option value="Machine Learning Engineer">
+                Machine Learning Engineer
+            </option>
+        </select>
+
+        <button onclick="loadRoadmap()">View Roadmap</button>
+
+        <div id="roadmap"></div>
+    </div>
+
+    <script>
+        async function loadRoadmap() {
+            const career = document.getElementById("career").value;
+            const container = document.getElementById("roadmap");
+
+            container.innerHTML = "<p>Loading roadmap...</p>";
+
+            try {
+                const url = `/api/roadmap?career=${encodeURIComponent(career)}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load roadmap");
+                }
+
+                container.innerHTML = `
+                    <h2>${data.career}</h2>
+                    <p>Total stages: ${data.total_stages}</p>
+                `;
+
+                data.roadmap.forEach(stage => {
+                    const card = document.createElement("div");
+                    card.className = "stage";
+
+                    const title = document.createElement("h3");
+                    title.textContent =
+                        `Stage ${stage.stage_number}: ${stage.stage_title}`;
+
+                    const topic = document.createElement("p");
+                    topic.textContent = `Topic: ${stage.topic_name}`;
+
+                    const skill = document.createElement("p");
+                    skill.textContent =
+                        `Related skill: ${stage.skill_name || "General topic"}`;
+
+                    const prerequisite = document.createElement("p");
+                    prerequisite.textContent =
+                        `Prerequisite: ${stage.prerequisite || "None specified"}`;
+
+                    const project = document.createElement("p");
+                    project.textContent =
+                        `Practice project: ${stage.project_idea || "Not specified"}`;
+
+                    card.append(title, topic, skill, prerequisite, project);
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                container.innerHTML =
+                    `<p class="error">${error.message}</p>`;
+            }
+        }
+
+        loadRoadmap();
+    </script>
+</body>
+
+</html>

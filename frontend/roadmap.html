@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Learning Roadmap</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263238;
+            padding: 30px 15px;
+        }
+        
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            color: #173b70;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            color: #667085;
+        }
+        
+        .selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        select,
+        button {
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        
+        select {
+            border: 1px solid #cbd5e1;
+            background: white;
+            min-width: 250px;
+        }
+        
+        button {
+            border: none;
+            background: #175cd3;
+            color: white;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #1249a8;
+        }
+        
+        #status {
+            text-align: center;
+            margin: 20px 0;
+            color: #475467;
+        }
+        
+        .stage {
+            background: white;
+            border-left: 5px solid #175cd3;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+        
+        .stage h2 {
+            color: #175cd3;
+            margin-bottom: 14px;
+            font-size: 20px;
+        }
+        
+        .stage p {
+            margin: 9px 0;
+            line-height: 1.5;
+        }
+        
+        .stage strong {
+            color: #344054;
+        }
+        
+        .stage a {
+            color: #175cd3;
+            overflow-wrap: anywhere;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+            .stage {
+                padding: 16px;
+            }
+            select,
+            button {
+                width: 100%;
+            }
+        }
+        
+        .progress-dashboard {
+            background: #ffffff;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .progress-dashboard h3 {
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+        
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card h4 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card p {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        #progressFill {
+            width: 0%;
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+        
+        @media (max-width: 600px) {
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Career Learning Roadmap</h1>
+            <p>Follow a step-by-step learning path to prepare for your target career.</p>
+        </header>
+
+        <div class="selector">
+            <select id="careerSelect">
+    <option value="">Loading careers...</option>
+</select>
+
+            <button id="loadButton" onclick="loadRoadmap()">
+                View Roadmap
+            </button>
+        </div>
+
+        <div id="status">Loading roadmap...</div>
+        <!-- Learning Progress Dashboard -->
+        <div class="progress-dashboard">
+            <h3>My Learning Progress</h3>
+
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <h4>Total Topics</h4>
+                    <p id="totalTopics">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Completed</h4>
+                    <p id="completedTopics">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Pending</h4>
+                    <p id="pendingTopics">0</p>
+                </div>
+            </div>
+
+            <div class="progress-info">
+                <span>Overall Progress</span>
+                <span id="progressPercentage">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+        <div id="roadmap"></div>
+
+    </div>
+
+
+    <script>
+        async function loadCareers() {
+            const careerSelect = document.getElementById("careerSelect");
+            const status = document.getElementById("status");
+
+            try {
+                const response = await fetch("/api/careers");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Unable to load careers");
+                }
+
+                careerSelect.innerHTML = "";
+
+                const placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "Select a career";
+                careerSelect.appendChild(placeholder);
+
+                data.careers.forEach((career) => {
+                    const option = document.createElement("option");
+                    option.value = career.role_name;
+                    option.textContent =
+                        career.role_name + " (" + career.branch + ")";
+                    careerSelect.appendChild(option);
+                });
+
+                status.textContent =
+                    "Select a career to view its learning roadmap.";
+
+            } catch (error) {
+                careerSelect.innerHTML = "";
+                status.textContent = "Error loading careers: " + error.message;
+            }
+        }
+
+        async function loadRoadmap() {
+            const career = document.getElementById("careerSelect").value;
+            const roadmapContainer = document.getElementById("roadmap");
+            const status = document.getElementById("status");
+            const button = document.getElementById("loadButton");
+
+            roadmapContainer.innerHTML = "";
+
+            if (!career) {
+                status.textContent = "Please select a career first.";
+                return;
+            }
+
+            status.textContent = "Loading roadmap...";
+            button.disabled = true;
+
+            try {
+                // Fetch career ID
+                const careersResponse = await fetch("/api/careers");
+                const careersData = await careersResponse.json();
+
+                if (!careersResponse.ok) {
+                    throw new Error("Unable to fetch career details");
+                }
+
+                const selectedCareer = careersData.careers.find(
+                    (item) => item.role_name === career
+                );
+
+                if (!selectedCareer) {
+                    throw new Error("Career ID not found");
+                }
+
+                const careerId = selectedCareer.id;
+                // Fetch previously saved progress
+                const progressResponse = await fetch(
+                    `/api/progress?student_id=1&career_id=${careerId}`
+                );
+
+                const progressData = await progressResponse.json();
+
+                if (!progressResponse.ok) {
+                    throw new Error(
+                        progressData.error || "Unable to fetch saved progress"
+                    );
+                }
+
+                const completedTopics = new Set(
+                    progressData.progress
+                    .filter((item) => item.is_completed)
+                    .map((item) => item.stage_number + "|" + item.topic_name)
+                );
+
+                // Fetch selected career roadmap
+                const response = await fetch(
+                    "/api/roadmap?career=" + encodeURIComponent(career)
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || data.error || "Unable to load roadmap"
+                    );
+                }
+
+                status.textContent =
+                    career + " | Total Stages: " + data.total_stages;
+
+                data.roadmap.forEach((stage) => {
+                    const card = document.createElement("div");
+                    card.className = "stage";
+
+                    // Stage heading
+                    const heading = document.createElement("h2");
+                    heading.textContent =
+                        "Stage " + stage.stage_number + ": " + stage.stage_title;
+
+                    card.appendChild(heading);
+
+                    // Completion checkbox
+                    const checkboxContainer = document.createElement("div");
+                    checkboxContainer.style.marginBottom = "15px";
+
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = completedTopics.has(
+                        stage.stage_number + "|" + stage.topic_name
+                    );
+                    checkbox.id =
+                        "stage-" + careerId + "-" + stage.stage_number;
+
+                    const checkboxLabel = document.createElement("label");
+                    checkboxLabel.htmlFor = checkbox.id;
+                    checkboxLabel.textContent = " Mark this stage as completed";
+                    checkboxLabel.style.marginLeft = "6px";
+
+                    checkbox.addEventListener("change", async() => {
+                        const newValue = checkbox.checked;
+                        checkbox.disabled = true;
+
+                        try {
+                            const progressResponse = await fetch("/api/progress", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    student_id: 1,
+                                    career_id: careerId,
+                                    stage_number: stage.stage_number,
+                                    topic_name: stage.topic_name,
+                                    is_completed: newValue
+                                })
+                            });
+
+                            const result = await progressResponse.json();
+
+                            if (!progressResponse.ok) {
+                                throw new Error(
+                                    result.error || "Unable to save progress"
+                                );
+                            }
+
+                            status.textContent = result.message;
+
+                        } catch (error) {
+                            checkbox.checked = !newValue;
+                            status.textContent = "Error: " + error.message;
+                        } finally {
+                            checkbox.disabled = false;
+                            updateProgressDashboard();
+                        }
+                    });
+
+                    checkboxContainer.append(checkbox, checkboxLabel);
+                    card.appendChild(checkboxContainer);
+
+                    // Stage details
+                    addDetail(card, "Topic", stage.topic_name);
+                    addDetail(card, "Related Skill", stage.skill_name);
+                    addDetail(card, "Prerequisite", stage.prerequisite);
+                    addDetail(card, "Practice Project", stage.project_idea);
+
+                    // Learning resource
+                    if (stage.resource_url) {
+                        const paragraph = document.createElement("p");
+                        const label = document.createElement("strong");
+                        label.textContent = "Learning Resource: ";
+
+                        const link = document.createElement("a");
+                        link.href = stage.resource_url;
+                        link.textContent = "Open Resource";
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+
+                        paragraph.append(label, link);
+                        card.appendChild(paragraph);
+                    }
+
+                    roadmapContainer.appendChild(card);
+                });
+                updateProgressDashboard();
+
+                if (data.roadmap.length === 0) {
+                    status.textContent = "No roadmap stages found.";
+                }
+
+            } catch (error) {
+                status.textContent = "Error: " + error.message;
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function updateProgressDashboard() {
+            const checkboxes = document.querySelectorAll(
+                "#roadmap .stage input[type='checkbox']"
+            );
+
+            const total = checkboxes.length;
+            const completed = document.querySelectorAll(
+                "#roadmap .stage input[type='checkbox']:checked"
+            ).length;
+
+            const pending = total - completed;
+            const percentage = total > 0 ?
+                Math.round((completed / total) * 100) :
+                0;
+
+            document.getElementById("totalTopics").textContent = total;
+            document.getElementById("completedTopics").textContent = completed;
+            document.getElementById("pendingTopics").textContent = pending;
+            document.getElementById("progressPercentage").textContent =
+                percentage + "%";
+
+            document.getElementById("progressFill").style.width =
+                percentage + "%";
+        }
+
+        function addDetail(container, label, value) {
+            if (!value) return;
+
+            const paragraph = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = label + ": ";
+            paragraph.appendChild(strong);
+            paragraph.appendChild(document.createTextNode(value));
+
+            container.appendChild(paragraph);
+        }
+
+        loadCareers();
+    </script>
+</body>
+
+</html>
