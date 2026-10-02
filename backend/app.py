@@ -4,14 +4,19 @@ from pathlib import Path
 
 from backend.routes.roadmap_routes import roadmap_bp
 from backend.routes.progress_routes import progress_bp
+from backend.routes.recommendation_routes import recommendation_bp
+
 app = Flask(__name__)
 
-# Project root directory
+# Project directories
 BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
 
-# Register roadmap API
+# Register blueprints
 app.register_blueprint(roadmap_bp)
 app.register_blueprint(progress_bp)
+app.register_blueprint(recommendation_bp)
+
 
 @app.route("/")
 def home():
@@ -27,18 +32,28 @@ def test_api():
         "message": "Backend API is working!"
     })
 
+
 @app.route("/roadmap")
 def roadmap_page():
-    html_file = BASE_DIR / "frontend" / "roadmap.html"
+    return send_page("roadmap.html")
 
-    if not html_file.exists():
-        return "ERROR: roadmap.html file not found", 404
 
-    content = html_file.read_text(encoding="utf-8")
-    print("HTML file path:", html_file)
-    print("HTML file size:", len(content))
-    print("HTML preview:", repr(content[:200]))
+@app.route("/career-ai")
+def career_ai_page():
+    return send_page("career_ai.html")
 
-    return content, 200, {"Content-Type": "text/html; charset=utf-8"}
+
+def send_page(filename):
+    file_path = FRONTEND_DIR / filename
+
+    if not file_path.exists():
+        return jsonify({
+            "status": "error",
+            "message": f"{filename} file not found"
+        }), 404
+
+    return send_from_directory(FRONTEND_DIR, filename)
+
+
 if __name__ == "__main__":
     app.run(debug=True)

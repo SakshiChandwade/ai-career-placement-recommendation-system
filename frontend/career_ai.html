@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career AI Recommendations</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        h1 {
+            color: #173b70;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+        
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px #00000012;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .card h2 {
+            margin-top: 0;
+            color: #173b70;
+        }
+        
+        .branch {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .score {
+            font-size: 26px;
+            font-weight: bold;
+            color: #16804a;
+            margin: 18px 0 10px;
+        }
+        
+        .progress {
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #25834e;
+        }
+        
+        .skills {
+            margin-top: 20px;
+        }
+        
+        .skill {
+            display: inline-block;
+            padding: 6px 10px;
+            margin: 4px 3px 0 0;
+            border-radius: 20px;
+            background: #e8f1ff;
+            color: #2455a0;
+            font-size: 12px;
+        }
+        
+        #message {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            color: #475569;
+        }
+        
+        button {
+            margin: 0 0 20px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #173b70;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Career Recommendations</h1>
+        <p class="subtitle">
+            Explore career roles based on your current skills.
+        </p>
+
+        <button onclick="loadRecommendations()">
+            Refresh Recommendations
+        </button>
+
+        <div id="message">Loading recommendations...</div>
+        <div id="recommendations" class="recommendations"></div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get("student_id") || 1;
+
+        async function loadRecommendations() {
+            const message = document.getElementById("message");
+            const container = document.getElementById("recommendations");
+
+            message.textContent = "Loading recommendations...";
+            container.innerHTML = "";
+
+            try {
+                const response = await fetch(
+                    `/api/recommendations/${studentId}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || data.status !== "success") {
+                    throw new Error(data.message || "API request failed");
+                }
+
+                const careers = data.recommendations;
+
+                if (!careers || careers.length === 0) {
+                    message.textContent =
+                        "No recommendations found. Add your skills first.";
+                    return;
+                }
+
+                message.textContent =
+                    `${careers.length} career recommendations found.`;
+
+                careers.forEach(career => {
+                    const score = Math.max(
+                        0,
+                        Math.min(100, Number(career.match_score) || 0)
+                    );
+
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    const title = document.createElement("h2");
+                    title.textContent = career.career;
+
+                    const branch = document.createElement("p");
+                    branch.className = "branch";
+                    branch.textContent = `Branch: ${career.branch}`;
+
+                    const scoreText = document.createElement("div");
+                    scoreText.className = "score";
+                    scoreText.textContent = `${score}% Match`;
+
+                    const progress = document.createElement("div");
+                    progress.className = "progress";
+
+                    const fill = document.createElement("div");
+                    fill.className = "progress-fill";
+                    fill.style.width = `${score}%`;
+                    progress.appendChild(fill);
+
+                    const skillsTitle = document.createElement("h3");
+                    skillsTitle.className = "skills";
+                    skillsTitle.textContent = "Matched Skills";
+
+                    const skillsContainer = document.createElement("div");
+
+                    (career.matched_skills || []).forEach(skill => {
+                        const tag = document.createElement("span");
+                        tag.className = "skill";
+                        tag.textContent = skill;
+                        skillsContainer.appendChild(tag);
+                    });
+
+                    card.append(
+                        title,
+                        branch,
+                        scoreText,
+                        progress,
+                        skillsTitle,
+                        skillsContainer
+                    );
+
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                message.textContent =
+                    `Error loading recommendations: ${error.message}`;
+            }
+        }
+
+        loadRecommendations();
+    </script>
+</body>
+
+</html>
