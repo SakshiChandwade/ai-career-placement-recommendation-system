@@ -1,5 +1,5 @@
 -- =====================================================
--- AI-Powered Career & Placement Recommendation System
+-- AI-Powered Academia–Industry Collaboration Portal for Skill Mapping, Internships and Placement
 -- Database Schema
 -- =====================================================
 
