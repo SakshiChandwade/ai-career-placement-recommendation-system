@@ -4,220 +4,1685 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career AI Recommendations</title>
+
+    <title>AI Career Recommendations | Academia-Industry Portal</title>
+
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
         
-        body {
-            margin: 0;
-            padding: 30px;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #1e293b;
+         :root {
+            --primary: #173b70;
+            --primary-dark: #102d56;
+            --primary-light: #eaf1ff;
+            --blue: #2563eb;
+            --success: #16804a;
+            --success-light: #eaf8f0;
+            --warning: #d97706;
+            --warning-light: #fff7e8;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e5eaf1;
+            --bg: #f5f7fb;
+            --white: #ffffff;
+            --shadow: 0 8px 25px rgba(15, 35, 70, 0.08);
         }
         
-        .container {
-            max-width: 1100px;
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        /* =========================
+           LAYOUT
+        ========================= */
+        
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* =========================
+           SIDEBAR
+        ========================= */
+        
+        .sidebar {
+            width: 250px;
+            background: linear-gradient( 180deg, #102f5b 0%, #173b70 60%, #1b467f 100%);
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            padding: 22px 15px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 20px;
+        }
+        
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+        
+        .brand-text h2 {
+            font-size: 15px;
+            line-height: 1.3;
+        }
+        
+        .brand-text p {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+        
+        .nav-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.55;
+            padding: 0 12px 9px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 11px 12px;
+            border-radius: 9px;
+            margin-bottom: 4px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: white;
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            right: 15px;
+        }
+        
+        .logout-btn {
+            width: 100%;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 11px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+        /* =========================
+           MAIN
+        ========================= */
+        
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            min-height: 100vh;
+        }
+        /* =========================
+           TOPBAR
+        ========================= */
+        
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .page-title h1 {
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .page-title p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+        
+        .top-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            font-size: 16px;
+        }
+        
+        .avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .user-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        /* =========================
+           CONTENT
+        ========================= */
+        
+        .content {
+            padding: 30px;
+            max-width: 1400px;
             margin: auto;
         }
+        /* =========================
+           HERO
+        ========================= */
         
-        h1 {
-            color: #173b70;
+        .hero {
+            background: linear-gradient( 135deg, #173b70, #24569a);
+            border-radius: 17px;
+            padding: 30px 32px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px rgba(23, 59, 112, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            border: 40px solid rgba(255, 255, 255, 0.05);
+            right: -70px;
+            top: -90px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+        
+        .hero h2 {
+            font-size: 27px;
             margin-bottom: 8px;
         }
         
-        .subtitle {
-            color: #64748b;
-            margin-bottom: 25px;
+        .hero p {
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 650px;
+            color: rgba(255, 255, 255, 0.82);
         }
+        
+        .hero-icon {
+            position: relative;
+            z-index: 2;
+            width: 75px;
+            height: 75px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 37px;
+            flex-shrink: 0;
+        }
+        /* =========================
+           SUMMARY
+        ========================= */
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 27px;
+        }
+        
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            font-size: 20px;
+        }
+        
+        .summary-info span {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        
+        .summary-info strong {
+            font-size: 21px;
+            color: var(--primary);
+        }
+        /* =========================
+           SECTION HEADER
+        ========================= */
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h2 {
+            font-size: 19px;
+            color: var(--primary);
+        }
+        
+        .section-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        
+        .refresh-btn {
+            border: 1px solid #d8e0eb;
+            background: white;
+            color: var(--primary);
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        
+        .refresh-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        /* =========================
+           MESSAGE
+        ========================= */
+        
+        #message {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 15px 18px;
+            margin-bottom: 17px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        
+        #message.success {
+            color: var(--success);
+            background: var(--success-light);
+            border-color: #ccebd9;
+        }
+        
+        #message.error {
+            color: #b42318;
+            background: #fff1f0;
+            border-color: #f3c6c1;
+        }
+        /* =========================
+           RECOMMENDATION GRID
+        ========================= */
         
         .recommendations {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 19px;
         }
         
-        .card {
+        .career-card {
             background: white;
-            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
             padding: 22px;
-            box-shadow: 0 3px 12px #00000012;
-            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow);
+            transition: 0.25s;
+            position: relative;
+            overflow: hidden;
         }
         
-        .card h2 {
-            margin-top: 0;
-            color: #173b70;
+        .career-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 30px rgba(15, 35, 70, 0.12);
+            border-color: #cbd8eb;
+        }
+        
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .career-info {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+        }
+        
+        .career-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .career-info h3 {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 5px;
         }
         
         .branch {
-            color: #64748b;
-            font-size: 14px;
+            font-size: 11px;
+            color: var(--muted);
         }
         
-        .score {
-            font-size: 26px;
-            font-weight: bold;
-            color: #16804a;
-            margin: 18px 0 10px;
+        .match-badge {
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: var(--success-light);
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        /* =========================
+           SCORE
+        ========================= */
+        
+        .score-area {
+            margin-top: 19px;
+        }
+        
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+        
+        .score-label {
+            font-size: 11px;
+            color: var(--muted);
+        }
+        
+        .score-value {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--success);
         }
         
         .progress {
-            height: 9px;
-            background: #e2e8f0;
-            border-radius: 10px;
+            height: 8px;
+            background: #edf0f5;
+            border-radius: 20px;
             overflow: hidden;
         }
         
         .progress-fill {
             height: 100%;
-            background: #25834e;
+            border-radius: 20px;
+            background: linear-gradient( 90deg, #16804a, #2ca866);
+            transition: width 0.7s ease;
         }
+        /* =========================
+           SKILLS
+        ========================= */
         
-        .skills {
+        .skills-section {
             margin-top: 20px;
         }
         
+        .skills-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #344054;
+            margin-bottom: 9px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
         .skill {
-            display: inline-block;
-            padding: 6px 10px;
-            margin: 4px 3px 0 0;
-            border-radius: 20px;
-            background: #e8f1ff;
+            display: inline-flex;
+            padding: 6px 9px;
+            border-radius: 7px;
+            background: #f0f5ff;
             color: #2455a0;
+            border: 1px solid #dce7fa;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .no-skills {
+            font-size: 11px;
+            color: var(--muted);
+        }
+        /* =========================
+           CARD FOOTER
+        ========================= */
+        
+        .card-footer {
+            border-top: 1px solid #eef1f5;
+            margin-top: 19px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recommendation-note {
+            font-size: 10px;
+            color: var(--muted);
+        }
+        
+        .roadmap-btn {
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .roadmap-btn:hover {
+            background: var(--primary-dark);
+        }
+        /* =========================
+           EMPTY STATE
+        ========================= */
+        
+        .empty-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 55px 20px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        
+        .empty-state h3 {
+            color: var(--primary);
+            margin-bottom: 7px;
+        }
+        
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .empty-btn {
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
             font-size: 12px;
         }
+        /* =========================
+           LOADING
+        ========================= */
         
-        #message {
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-            color: #475569;
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
         }
         
-        button {
-            margin: 0 0 20px;
-            padding: 10px 18px;
-            border: none;
-            border-radius: 7px;
-            background: #173b70;
-            color: white;
-            cursor: pointer;
+        .loader {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #dbe3ef;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* =========================
+           FOOTER
+        ========================= */
+        
+        .footer-note {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 10px;
+            margin: 30px 0 10px;
+        }
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        
+        @media (max-width: 1000px) {
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .recommendations {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 750px) {
+            .sidebar {
+                width: 70px;
+                padding: 15px 8px;
+            }
+            .brand-text,
+            .nav-title,
+            .nav-item span:not(.nav-icon),
+            .logout-btn span {
+                display: none;
+            }
+            .brand {
+                justify-content: center;
+                padding: 5px 0 20px;
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 12px 5px;
+            }
+            .sidebar-bottom {
+                left: 8px;
+                right: 8px;
+            }
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+            }
+            .content {
+                padding: 20px 15px;
+            }
+            .topbar {
+                padding: 0 15px;
+            }
+            .user-name {
+                display: none;
+            }
+            .hero {
+                padding: 24px;
+            }
+            .hero h2 {
+                font-size: 22px;
+            }
+            .hero-icon {
+                display: none;
+            }
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .topbar {
+                height: 62px;
+            }
+            .page-title h1 {
+                font-size: 16px;
+            }
+            .page-title p {
+                display: none;
+            }
+            .section-header {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+            .career-card {
+                padding: 18px;
+            }
+            .card-top {
+                flex-direction: column;
+            }
+            .match-badge {
+                align-self: flex-start;
+            }
+            .card-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .roadmap-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>AI Career Recommendations</h1>
-        <p class="subtitle">
-            Explore career roles based on your current skills.
-        </p>
 
-        <button onclick="loadRecommendations()">
-            Refresh Recommendations
-        </button>
+    <div class="app">
 
-        <div id="message">Loading recommendations...</div>
-        <div id="recommendations" class="recommendations"></div>
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+
+                <div class="brand-text">
+                    <h2>Academia–Industry</h2>
+                    <p>Collaboration Portal</p>
+                </div>
+            </div>
+
+            <div class="nav-title">
+                Main Menu
+            </div>
+
+            <a href="/dashboard" class="nav-item">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/profile" class="nav-item">
+                <span class="nav-icon">◯</span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="/skill_mapping" class="nav-item">
+                <span class="nav-icon">✓</span>
+                <span>Skill Mapping</span>
+            </a>
+
+            <a href="/career_ai" class="nav-item active">
+                <span class="nav-icon">✦</span>
+                <span>Career Recommendation</span>
+            </a>
+
+            <a href="/resume_analyzer" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Resume Analyzer</span>
+            </a>
+
+            <a href="/jobs" class="nav-item">
+                <span class="nav-icon">▣</span>
+                <span>Jobs & Internships</span>
+            </a>
+
+            <a href="/my_jobs" class="nav-item">
+                <span class="nav-icon">♡</span>
+                <span>My Applications</span>
+            </a>
+
+            <a href="/roadmap" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>Learning Roadmap</span>
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <button class="logout-btn" onclick="logout()">
+                    <span>↪ &nbsp; Logout</span>
+                    <b class="logout-mobile">↪</b>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="page-title">
+                    <h1>Career Recommendation</h1>
+                    <p>AI-powered career matching based on your skills</p>
+                </div>
+
+                <div class="top-user">
+
+                    <div class="notification">
+                        🔔
+                    </div>
+
+                    <div class="avatar" id="userAvatar">
+                        SC
+                    </div>
+
+                    <div class="user-name" id="userName">
+                        Student
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <section class="content">
+
+                <!-- HERO -->
+
+                <div class="hero">
+
+                    <div class="hero-content">
+
+                        <div class="hero-label">
+                            ✦ AI-Powered Recommendation Engine
+                        </div>
+
+                        <h2>
+                            Find the Right Career for You
+                        </h2>
+
+                        <p>
+                            Our recommendation engine analyzes your skills, academic background and career profile to identify roles that best match your current capabilities.
+                        </p>
+
+                    </div>
+
+                    <div class="hero-icon">
+                        🤖
+                    </div>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            🎯
+                        </div>
+
+                        <div class="summary-info">
+                            <span>Career Matches</span>
+                            <strong id="totalMatches">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            ⭐
+                        </div>
+
+                        <div class="summary-info">
+                            <span>Best Match</span>
+                            <strong id="bestMatch">--</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            📊
+                        </div>
+
+                        <div class="summary-info">
+                            <span>Top Match Score</span>
+                            <strong id="topScore">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECTION HEADER -->
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Recommended Career Paths</h2>
+
+                        <p>
+                            Career roles ranked according to your skill match
+                        </p>
+                    </div>
+
+                    <button class="refresh-btn" onclick="loadRecommendations()">
+                        ↻ Refresh Recommendations
+                    </button>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div id="message">
+                    <div class="loading">
+                        <span class="loader"></span>
+                        <span>Analyzing your profile and generating recommendations...</span>
+                    </div>
+                </div>
+
+
+                <!-- RECOMMENDATIONS -->
+
+                <div id="recommendations" class="recommendations">
+                </div>
+
+
+                <div class="footer-note">
+                    AI recommendations are based on your current profile and mapped skills. Keep your profile updated for better recommendations.
+                </div>
+
+            </section>
+
+        </main>
+
     </div>
 
+
     <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const studentId = urlParams.get("student_id") || 1;
+        /* ==========================================
+                           USER INFORMATION
+                        ========================================== */
+
+        const user = JSON.parse(
+            localStorage.getItem("user") || "{}"
+        );
+
+        const storedUserName =
+            user.full_name || "Student";
+
+        document.getElementById("userName").textContent =
+            storedUserName;
+
+        document.getElementById("userAvatar").textContent =
+            getInitials(storedUserName);
+
+
+        function getInitials(name) {
+
+            if (!name) {
+                return "ST";
+            }
+
+            const words = name.trim().split(" ");
+
+            if (words.length === 1) {
+                return words[0]
+                    .substring(0, 2)
+                    .toUpperCase();
+            }
+
+            return (
+                words[0][0] +
+                words[words.length - 1][0]
+            ).toUpperCase();
+        }
+
+
+        /* ==========================================
+           STUDENT ID
+        ========================================== */
+
+        const urlParams =
+            new URLSearchParams(window.location.search);
+
+        const studentId =
+            urlParams.get("student_id") || 1;
+
+
+        /* ==========================================
+           LOAD RECOMMENDATIONS
+        ========================================== */
 
         async function loadRecommendations() {
-            const message = document.getElementById("message");
-            const container = document.getElementById("recommendations");
 
-            message.textContent = "Loading recommendations...";
+            const message =
+                document.getElementById("message");
+
+            const container =
+                document.getElementById("recommendations");
+
+
+            /* Reset */
+
             container.innerHTML = "";
 
+            document.getElementById("totalMatches")
+                .textContent = "0";
+
+            document.getElementById("bestMatch")
+                .textContent = "--";
+
+            document.getElementById("topScore")
+                .textContent = "--";
+
+
+            message.className = "";
+
+            message.innerHTML = `
+                <div class="loading">
+                    <span class="loader"></span>
+                    <span>
+                        Analyzing your profile and generating recommendations...
+                    </span>
+                </div>
+            `;
+
+
             try {
+
                 const response = await fetch(
                     `/api/recommendations/${studentId}`
                 );
 
+
                 const data = await response.json();
 
-                if (!response.ok || data.status !== "success") {
-                    throw new Error(data.message || "API request failed");
+
+                if (!response.ok ||
+                    data.status !== "success"
+                ) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to load recommendations"
+                    );
+
                 }
 
-                const careers = data.recommendations;
 
-                if (!careers || careers.length === 0) {
+                const careers =
+                    data.recommendations;
+
+
+                /* No recommendations */
+
+                if (!careers ||
+                    careers.length === 0
+                ) {
+
+                    message.className = "error";
+
                     message.textContent =
-                        "No recommendations found. Add your skills first.";
+                        "No career recommendations found. Please add your skills first.";
+
+                    showEmptyState();
+
                     return;
                 }
 
-                message.textContent =
-                    `${careers.length} career recommendations found.`;
 
-                careers.forEach(career => {
-                    const score = Math.max(
+                /* ==================================
+                   SORT BY SCORE
+                ================================== */
+
+                careers.sort(
+                    (a, b) =>
+                    Number(b.match_score || 0) -
+                    Number(a.match_score || 0)
+                );
+
+
+                /* ==================================
+                   SUMMARY
+                ================================== */
+
+                const bestCareer =
+                    careers[0];
+
+                const bestScore =
+                    Math.max(
                         0,
-                        Math.min(100, Number(career.match_score) || 0)
+                        Math.min(
+                            100,
+                            Number(
+                                bestCareer.match_score
+                            ) || 0
+                        )
                     );
 
-                    const card = document.createElement("div");
-                    card.className = "card";
 
-                    const title = document.createElement("h2");
-                    title.textContent = career.career;
+                document.getElementById(
+                        "totalMatches"
+                    ).textContent =
+                    careers.length;
 
-                    const branch = document.createElement("p");
-                    branch.className = "branch";
-                    branch.textContent = `Branch: ${career.branch}`;
 
-                    const scoreText = document.createElement("div");
-                    scoreText.className = "score";
-                    scoreText.textContent = `${score}% Match`;
+                document.getElementById(
+                        "bestMatch"
+                    ).textContent =
+                    bestCareer.career || "--";
 
-                    const progress = document.createElement("div");
-                    progress.className = "progress";
 
-                    const fill = document.createElement("div");
-                    fill.className = "progress-fill";
-                    fill.style.width = `${score}%`;
-                    progress.appendChild(fill);
+                document.getElementById(
+                        "topScore"
+                    ).textContent =
+                    `${bestScore}%`;
 
-                    const skillsTitle = document.createElement("h3");
-                    skillsTitle.className = "skills";
-                    skillsTitle.textContent = "Matched Skills";
 
-                    const skillsContainer = document.createElement("div");
+                /* ==================================
+                   SUCCESS MESSAGE
+                ================================== */
 
-                    (career.matched_skills || []).forEach(skill => {
-                        const tag = document.createElement("span");
-                        tag.className = "skill";
-                        tag.textContent = skill;
-                        skillsContainer.appendChild(tag);
-                    });
+                message.className =
+                    "success";
 
-                    card.append(
-                        title,
-                        branch,
-                        scoreText,
-                        progress,
-                        skillsTitle,
-                        skillsContainer
-                    );
+                message.textContent =
+                    `${careers.length} career recommendation${careers.length > 1 ? "s" : ""} found based on your current profile.`;
 
-                    container.appendChild(card);
-                });
+
+                /* ==================================
+                   CREATE CAREER CARDS
+                ================================== */
+
+                careers.forEach(
+                    (career, index) => {
+
+                        createCareerCard(
+                            career,
+                            index,
+                            container
+                        );
+
+                    }
+                );
+
 
             } catch (error) {
+
+                console.error(
+                    "Recommendation Error:",
+                    error
+                );
+
+
+                message.className =
+                    "error";
+
                 message.textContent =
-                    `Error loading recommendations: ${error.message}`;
+                    `Unable to load recommendations: ${error.message}`;
+
+
+                showErrorState();
+
             }
+
         }
+
+
+        /* ==========================================
+           CREATE CAREER CARD
+        ========================================== */
+
+        function createCareerCard(
+            career,
+            index,
+            container
+        ) {
+
+            const score = Math.max(
+                0,
+                Math.min(
+                    100,
+                    Number(
+                        career.match_score
+                    ) || 0
+                )
+            );
+
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "career-card";
+
+
+            /* Career icon */
+
+            const icon =
+                getCareerIcon(
+                    career.career
+                );
+
+
+            /* Matched skills */
+
+            const matchedSkills =
+                career.matched_skills || [];
+
+
+            let skillsHTML = "";
+
+
+            if (
+                matchedSkills.length > 0
+            ) {
+
+                skillsHTML =
+                    matchedSkills
+                    .map(
+                        skill =>
+                        `<span class="skill">${escapeHTML(skill)}</span>`
+                    )
+                    .join("");
+
+            } else {
+
+                skillsHTML =
+                    `<span class="no-skills">
+                        No matched skills available
+                    </span>`;
+
+            }
+
+
+            /* Card HTML */
+
+            card.innerHTML = `
+
+                <div class="card-top">
+
+                    <div class="career-info">
+
+                        <div class="career-icon">
+                            ${icon}
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                ${escapeHTML(
+                                    career.career ||
+                                    "Career Role"
+                                )}
+                            </h3>
+
+                            <div class="branch">
+                                ${escapeHTML(
+                                    career.branch ||
+                                    "Engineering"
+                                )}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="match-badge">
+                        ${score}% Match
+                    </div>
+
+                </div>
+
+
+                <div class="score-area">
+
+                    <div class="score-row">
+
+                        <span class="score-label">
+                            Career Compatibility
+                        </span>
+
+                        <span class="score-value">
+                            ${score}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill"
+                            style="width: ${score}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skills-section">
+
+                    <div class="skills-title">
+                        ✓ Matched Skills
+                    </div>
+
+                    <div class="skills">
+                        ${skillsHTML}
+                    </div>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="recommendation-note">
+                        ${getRecommendationMessage(score)}
+                    </div>
+
+                    <button
+                        class="roadmap-btn"
+                        onclick="openRoadmap('${escapeAttribute(career.career || "")}')">
+
+                        View Learning Roadmap →
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(card);
+
+        }
+
+
+        /* ==========================================
+           CAREER ICON
+        ========================================== */
+
+        function getCareerIcon(career) {
+
+            if (!career) {
+                return "💼";
+            }
+
+            const value =
+                career.toLowerCase();
+
+
+            if (
+                value.includes("data scientist")
+            ) {
+                return "📊";
+            }
+
+            if (
+                value.includes("data analyst")
+            ) {
+                return "📈";
+            }
+
+            if (
+                value.includes("machine learning") ||
+                value.includes("ml engineer")
+            ) {
+                return "🧠";
+            }
+
+            if (
+                value.includes("ai engineer") ||
+                value.includes("artificial intelligence")
+            ) {
+                return "🤖";
+            }
+
+            if (
+                value.includes("software")
+            ) {
+                return "💻";
+            }
+
+            if (
+                value.includes("web")
+            ) {
+                return "🌐";
+            }
+
+            if (
+                value.includes("cloud")
+            ) {
+                return "☁️";
+            }
+
+            if (
+                value.includes("backend")
+            ) {
+                return "⚙️";
+            }
+
+            if (
+                value.includes("embedded") ||
+                value.includes("iot")
+            ) {
+                return "🔌";
+            }
+
+            if (
+                value.includes("civil")
+            ) {
+                return "🏗️";
+            }
+
+            if (
+                value.includes("mechanical")
+            ) {
+                return "⚙️";
+            }
+
+            return "💼";
+        }
+
+
+        /* ==========================================
+           RECOMMENDATION MESSAGE
+        ========================================== */
+
+        function getRecommendationMessage(
+            score
+        ) {
+
+            if (score >= 85) {
+                return "Excellent career match";
+            }
+
+            if (score >= 70) {
+                return "Strong career match";
+            }
+
+            if (score >= 50) {
+                return "Good potential match";
+            }
+
+            return "Skills need development";
+
+        }
+
+
+        /* ==========================================
+           EMPTY STATE
+        ========================================== */
+
+        function showEmptyState() {
+
+            const container =
+                document.getElementById(
+                    "recommendations"
+                );
+
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Build Your Career Profile
+                    </h3>
+
+                    <p>
+                        Add your technical skills and academic information
+                        to receive personalized AI career recommendations.
+                    </p>
+
+                    <button
+                        class="empty-btn"
+                        onclick="window.location.href='/skill_mapping'">
+
+                        Map My Skills →
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* ==========================================
+           ERROR STATE
+        ========================================== */
+
+        function showErrorState() {
+
+            const container =
+                document.getElementById(
+                    "recommendations"
+                );
+
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ⚠️
+                    </div>
+
+                    <h3>
+                        Unable to Generate Recommendations
+                    </h3>
+
+                    <p>
+                        Please try refreshing the recommendations.
+                        If the problem continues, check your profile and skills.
+                    </p>
+
+                    <button
+                        class="empty-btn"
+                        onclick="loadRecommendations()">
+
+                        Try Again
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* ==========================================
+           ROADMAP
+        ========================================== */
+
+        function openRoadmap(
+            career
+        ) {
+
+            if (!career) {
+
+                window.location.href =
+                    "/roadmap";
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `/roadmap?career=${encodeURIComponent(career)}`;
+
+        }
+
+
+        /* ==========================================
+           SECURITY HELPERS
+        ========================================== */
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(
+                    /[&<>"']/g,
+                    function(char) {
+
+                        const entities = {
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#039;"
+                        };
+
+                        return entities[char];
+
+                    }
+                );
+
+        }
+
+
+        function escapeAttribute(value) {
+
+            return String(value)
+                .replace(
+                    /'/g,
+                    "\\'"
+                );
+
+        }
+
+
+        /* ==========================================
+           LOGOUT
+        ========================================== */
+
+        function logout() {
+
+            localStorage.removeItem(
+                "user"
+            );
+
+            window.location.href =
+                "/login";
+
+        }
+
+
+        /* ==========================================
+           INITIAL LOAD
+        ========================================== */
 
         loadRecommendations();
     </script>
+
 </body>
 
 </html>

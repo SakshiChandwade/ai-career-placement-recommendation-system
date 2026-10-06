@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>My Profile | Academia–Industry Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, Segoe UI, Arial, sans-serif
+        }
+        
+        body {
+            background: #f4f7fb;
+            color: #172033
+        }
+        
+        .sidebar {
+            position: fixed;
+            width: 235px;
+            height: 100vh;
+            background: #071a3d;
+            color: #fff;
+            padding: 22px 14px
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 28px;
+            font-weight: 800;
+            font-size: 15px
+        }
+        
+        .logo i {
+            background: #2563eb;
+            padding: 10px;
+            border-radius: 9px
+        }
+        
+        .nav-title {
+            font-size: 9px;
+            color: #8191ad;
+            margin: 18px 10px 7px;
+            text-transform: uppercase
+        }
+        
+        .nav a {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: #b8c6dc;
+            text-decoration: none;
+            padding: 11px 12px;
+            margin: 3px 0;
+            border-radius: 8px;
+            font-size: 12px
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            background: #12366f;
+            color: #fff
+        }
+        
+        .nav i {
+            width: 17px
+        }
+        
+        .main {
+            margin-left: 235px;
+            padding: 22px
+        }
+        
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px
+        }
+        
+        .title h2 {
+            font-size: 22px
+        }
+        
+        .title p {
+            font-size: 11px;
+            color: #7b8799;
+            margin-top: 4px
+        }
+        
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px
+        }
+        
+        .avatar-sm,
+        .avatar {
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-weight: 800
+        }
+        
+        .avatar-sm {
+            width: 37px;
+            height: 37px;
+            background: #2563eb;
+            color: #fff
+        }
+        /* HERO */
+        
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #071a3d, #0d2d63, #164b91);
+            color: #fff;
+            border-radius: 22px;
+            padding: 35px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 40px #071a3d30
+        }
+        
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            right: -120px;
+            top: -170px;
+            background: #ffffff0d
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 25px;
+            align-items: center
+        }
+        
+        .avatar {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            color: #0b2a5b;
+            font-size: 36px;
+            border: 5px solid #ffffff33
+        }
+        
+        .online {
+            position: absolute;
+            right: 4px;
+            bottom: 6px;
+            width: 16px;
+            height: 16px;
+            background: #22c55e;
+            border: 3px solid #0d2d63;
+            border-radius: 50%
+        }
+        
+        .badge {
+            display: inline-flex;
+            gap: 6px;
+            background: #ffffff14;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-bottom: 7px
+        }
+        
+        .hero h1 {
+            font-size: 30px
+        }
+        
+        .role {
+            font-size: 13px;
+            color: #cbdcf5;
+            margin: 5px 0
+        }
+        
+        .email {
+            font-size: 11px;
+            color: #dbeafe;
+            margin: 7px 0
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+        
+        .tags span {
+            font-size: 9px;
+            padding: 6px 8px;
+            background: #ffffff0c;
+            border: 1px solid #ffffff18;
+            border-radius: 6px
+        }
+        
+        .strength {
+            min-width: 150px;
+            text-align: center;
+            border-left: 1px solid #ffffff22;
+            padding-left: 25px
+        }
+        
+        .circle {
+            position: relative;
+            width: 95px;
+            height: 95px;
+            margin: auto
+        }
+        
+        .circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg)
+        }
+        
+        .circle circle {
+            fill: none;
+            stroke-width: 8
+        }
+        
+        .bg {
+            stroke: #ffffff18
+        }
+        
+        .progress-ring {
+            stroke: #fff;
+            stroke-linecap: round;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 79
+        }
+        
+        .circle-text {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center
+        }
+        
+        .circle-text strong {
+            font-size: 19px
+        }
+        
+        .circle-text small {
+            font-size: 8px;
+            color: #cbdcf5
+        }
+        
+        .strength p {
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 6px
+        }
+        
+        .strength>small {
+            font-size: 8px;
+            color: #aebfd8
+        }
+        /* CARDS */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+        
+        .card {
+            background: #fff;
+            border: 1px solid #e5eaf1;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 18px #1e325008
+        }
+        
+        .full {
+            grid-column: 1/-1
+        }
+        
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px
+        }
+        
+        .head h3 {
+            font-size: 14px
+        }
+        
+        .head i {
+            color: #2563eb
+        }
+        
+        .edit {
+            border: 0;
+            background: #eef4ff;
+            color: #2563eb;
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            cursor: pointer
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px
+        }
+        
+        .info label {
+            display: block;
+            color: #8a95a7;
+            font-size: 9px;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+        
+        .info p {
+            font-size: 12px;
+            font-weight: 600
+        }
+        /* CAREER */
+        
+        .career {
+            border: 1px solid #e7edf5;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 9px
+        }
+        
+        .career:last-child {
+            margin: 0
+        }
+        
+        .career-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 7px
+        }
+        
+        .match {
+            color: #16a34a;
+            font-weight: bold
+        }
+        
+        .bar {
+            height: 6px;
+            background: #edf1f6;
+            border-radius: 10px;
+            overflow: hidden
+        }
+        
+        .bar span {
+            display: block;
+            height: 100%;
+            background: #2563eb;
+            border-radius: 10px
+        }
+        /* SKILLS */
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+        
+        .skill {
+            padding: 8px 10px;
+            background: #f0f5ff;
+            color: #174ea6;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 600
+        }
+        /* PROJECT / CERT */
+        
+        .item {
+            border: 1px solid #e7edf5;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 9px
+        }
+        
+        .item:last-child {
+            margin: 0
+        }
+        
+        .item h4 {
+            font-size: 11px;
+            margin-bottom: 4px
+        }
+        
+        .item p {
+            font-size: 10px;
+            color: #788498;
+            line-height: 1.5
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #eef4ff;
+            color: #2563eb;
+            font-size: 8px;
+            padding: 4px 7px;
+            border-radius: 4px;
+            margin-top: 6px
+        }
+        
+        .cert {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #e7edf5;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px
+        }
+        
+        .cert:last-child {
+            margin: 0
+        }
+        
+        .cert-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            background: #eef4ff;
+            color: #2563eb;
+            border-radius: 7px
+        }
+        
+        .cert h4 {
+            font-size: 11px
+        }
+        
+        .cert p {
+            font-size: 9px;
+            color: #8792a5;
+            margin-top: 3px
+        }
+        /* RESUME */
+        
+        .resume {
+            border: 2px dashed #d9e1ec;
+            text-align: center;
+            padding: 22px;
+            border-radius: 11px
+        }
+        
+        .resume>i {
+            font-size: 26px;
+            color: #2563eb
+        }
+        
+        .resume h4 {
+            font-size: 12px;
+            margin-top: 7px
+        }
+        
+        .resume p {
+            font-size: 9px;
+            color: #8994a7;
+            margin: 5px 0 12px
+        }
+        
+        .upload {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-size: 10px;
+            cursor: pointer
+        }
+        
+        #resume {
+            display: none
+        }
+        
+        #fileName {
+            font-size: 9px;
+            color: #16a34a;
+            margin-top: 8px
+        }
+        /* SUMMARY / TIPS */
+        
+        .summary {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #697589
+        }
+        
+        .tip {
+            display: flex;
+            gap: 9px;
+            padding: 9px 0;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 10px;
+            color: #687386
+        }
+        
+        .tip:last-child {
+            border: 0
+        }
+        
+        .tip i {
+            color: #f59e0b
+        }
+        /* SAVE */
+        
+        .save {
+            position: sticky;
+            bottom: 12px;
+            margin-top: 18px;
+            background: #fff;
+            border: 1px solid #e3e8ef;
+            border-radius: 11px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px #00000010
+        }
+        
+        .save p {
+            font-size: 10px;
+            color: #718096
+        }
+        
+        .save button {
+            border: 0;
+            background: #2563eb;
+            color: #fff;
+            padding: 9px 17px;
+            border-radius: 7px;
+            font-size: 10px;
+            cursor: pointer
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width:900px) {
+            .sidebar {
+                width: 65px;
+                padding: 20px 7px
+            }
+            .logo span,
+            .nav a span,
+            .nav-title {
+                display: none
+            }
+            .logo {
+                justify-content: center
+            }
+            .nav a {
+                justify-content: center
+            }
+            .main {
+                margin-left: 65px
+            }
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+            .avatar {
+                margin: auto
+            }
+            .tags {
+                justify-content: center
+            }
+            .strength {
+                border: 0;
+                border-top: 1px solid #ffffff22;
+                padding: 18px 0 0
+            }
+        }
+        
+        @media(max-width:650px) {
+            .main {
+                padding: 12px
+            }
+            .grid {
+                grid-template-columns: 1fr
+            }
+            .full {
+                grid-column: auto
+            }
+            .hero {
+                padding: 27px 18px
+            }
+            .hero h1 {
+                font-size: 24px
+            }
+            .info-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo"><i class="fa-solid fa-network-wired"></i><span>Academia–Industry</span></div>
+        <div class="nav-title">Main Menu</div>
+        <nav class="nav">
+            <a href="/dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="/profile" class="active"><i class="fa-solid fa-user"></i><span>My Profile</span></a>
+            <a href="/skill-gap"><i class="fa-solid fa-code"></i><span>Skill Mapping</span></a>
+            <a href="/career-ai"><i class="fa-solid fa-brain"></i><span>Career Recommendation</span></a>
+            <a href="/resume"><i class="fa-solid fa-file-lines"></i><span>Resume Analyzer</span></a>
+            <a href="/jobs"><i class="fa-solid fa-briefcase"></i><span>Jobs & Internships</span></a>
+            <a href="/my-jobs"><i class="fa-solid fa-bookmark"></i><span>My Applications</span></a>
+            <a href="/roadmap"><i class="fa-solid fa-route"></i><span>Learning Roadmap</span></a>
+        </nav>
+        <div class="nav-title">Account</div>
+        <nav class="nav"><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></nav>
+    </aside>
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="title">
+                <h2>My Profile</h2>
+                <p>Manage your academic, technical and career information</p>
+            </div>
+            <div class="user"><span id="topName">Sakshi</span>
+                <div class="avatar-sm" id="topAvatar">S</div>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="avatar">
+                    <span id="avatarLetter">S</span>
+                    <div class="online"></div>
+                </div>
+
+                <div>
+                    <span class="badge"><i class="fa-solid fa-user-graduate"></i> Student Profile</span>
+                    <h1 id="profileName">Sakshi Chandwade</h1>
+                    <p class="role">B.Tech CSE – Artificial Intelligence & Machine Learning</p>
+                    <p class="email"><i class="fa-solid fa-envelope"></i> <span id="profileEmail">student@example.com</span></p>
+                    <div class="tags">
+                        <span>Engineering Student</span>
+                        <span>AI & ML</span>
+                        <span>India</span>
+                    </div>
+                </div>
+
+                <div class="strength">
+                    <div class="circle">
+                        <svg viewBox="0 0 100 100">
+                    <circle class="bg" cx="50" cy="50" r="45"/>
+                    <circle class="progress-ring" cx="50" cy="50" r="45"/>
+                </svg>
+                        <div class="circle-text"><strong>72%</strong><small>Complete</small></div>
+                    </div>
+                    <p>Profile Strength</p>
+                    <small>Improve your profile for better AI matching</small>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="grid">
+
+            <!-- PERSONAL -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-user"></i> Personal Information</h3><button class="edit">Edit</button></div>
+                <div class="info-grid" id="personalInfo"></div>
+            </div>
+
+            <!-- ACADEMIC -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Academic Information</h3><button class="edit">Edit</button></div>
+                <div class="info-grid">
+                    <div class="info"><label>College</label>
+                        <p>Hi-Tech Institute Of Technology</p>
+                    </div>
+                    <div class="info"><label>Degree</label>
+                        <p>B.Tech CSE</p>
+                    </div>
+                    <div class="info"><label>Specialization</label>
+                        <p>AI & Machine Learning</p>
+                    </div>
+                    <div class="info"><label>Graduation</label>
+                        <p>2027</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAREER -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-bullseye"></i> Career Preferences</h3><button class="edit">Edit</button></div>
+                <div id="careers"></div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-code"></i> Technical Skills</h3><button class="edit">+ Add</button></div>
+                <div class="skills" id="skills"></div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-diagram-project"></i> Projects</h3><button class="edit">+ Add</button></div>
+                <div id="projects"></div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-certificate"></i> Certifications</h3><button class="edit">+ Add</button></div>
+                <div id="certs"></div>
+            </div>
+
+            <!-- RESUME -->
+            <div class="card">
+                <div class="head">
+                    <h3><i class="fa-solid fa-file-pdf"></i> Resume</h3>
+                </div>
+                <div class="resume">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h4>Upload Your Resume</h4>
+                    <p>PDF format recommended · Maximum 5 MB</p>
+                    <label class="upload" for="resume">Choose Resume</label>
+                    <input type="file" id="resume" accept=".pdf">
+                    <div id="fileName"></div>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="card full">
+                <div class="head">
+                    <h3><i class="fa-solid fa-align-left"></i> Profile Summary</h3><button class="edit">Edit</button></div>
+                <p class="summary">
+                    B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning. Interested in Data Science, Data Analytics and AI-based solutions. Currently developing practical skills in Python, SQL, Machine Learning, Data Analysis
+                    and web technologies.
+                </p>
+            </div>
+
+            <!-- TIPS -->
+            <div class="card full">
+                <div class="head">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Improve Your Profile</h3>
+                </div>
+                <div id="tips"></div>
+            </div>
+
+        </section>
+
+        <div class="save">
+            <p><i class="fa-solid fa-shield-halved"></i> Keep your profile updated for better opportunity matching.</p>
+            <button onclick="saveProfile()"><i class="fa-solid fa-check"></i> Save Profile</button>
+        </div>
+
+    </main>
+
+    <script>
+        /* USER DATA */
+        const user = JSON.parse(localStorage.getItem("user") || "{}");
+        const name = user.full_name || "Sakshi Chandwade";
+        const email = user.email || "student@example.com";
+        const letter = name.charAt(0).toUpperCase();
+
+        document.getElementById("profileName").textContent = name;
+        document.getElementById("profileEmail").textContent = email;
+        document.getElementById("topName").textContent = name;
+        document.getElementById("avatarLetter").textContent = letter;
+        document.getElementById("topAvatar").textContent = letter;
+
+        /* PERSONAL INFORMATION */
+        const personal = [
+            ["Full Name", name],
+            ["Email", email],
+            ["Phone", "+91 XXXXXXX851"],
+            ["Location", "Maharashtra, India"]
+        ];
+
+        document.getElementById("personalInfo").innerHTML = personal.map(x =>
+            `<div class="info"><label>${x[0]}</label><p>${x[1]}</p></div>`
+        ).join("");
+
+        /* CAREERS */
+        const careers = [
+            ["Data Scientist", 92],
+            ["Machine Learning Engineer", 86],
+            ["Data Analyst", 81]
+        ];
+
+        document.getElementById("careers").innerHTML = careers.map(x => `
+    <div class="career">
+        <div class="career-top"><strong>${x[0]}</strong><span class="match">${x[1]}% Match</span></div>
+        <div class="bar"><span style="width:${x[1]}%"></span></div>
+    </div>
+`).join("");
+
+        /* SKILLS */
+        const skills = ["Python", "SQL", "Pandas", "NumPy", "Machine Learning", "Power BI", "Excel", "Git", "Flask"];
+
+        document.getElementById("skills").innerHTML = skills.map(x =>
+            `<span class="skill">${x}</span>`
+        ).join("");
+
+        /* PROJECTS */
+        const projects = [
+            ["AI-Powered Academia–Industry Portal",
+                "Intelligent platform for skill mapping, career recommendation, internships and placement matching.",
+                "Python · Flask · MySQL · ML"
+            ],
+            ["Smartphone Recommendation System",
+                "Recommendation system suggesting smartphones based on user preferences and similarity.",
+                "Python · Pandas · ML"
+            ]
+        ];
+
+        document.getElementById("projects").innerHTML = projects.map(x => `
+    <div class="item">
+        <h4>${x[0]}</h4>
+        <p>${x[1]}</p>
+        <span class="tag">${x[2]}</span>
+    </div>
+`).join("");
+
+        /* CERTIFICATIONS */
+        const certs = [
+            ["fa-database", "Data Science & Analytics", "Python · SQL · Data Analysis"],
+            ["fa-brain", "Artificial Intelligence & ML", "Machine Learning Fundamentals"]
+        ];
+
+        document.getElementById("certs").innerHTML = certs.map(x => `
+    <div class="cert">
+        <div class="cert-icon"><i class="fa-solid ${x[0]}"></i></div>
+        <div><h4>${x[1]}</h4><p>${x[2]}</p></div>
+    </div>
+`).join("");
+
+        /* TIPS */
+        const tips = [
+            "Add more technical skills to improve your skill-match score.",
+            "Upload your latest resume for AI-powered skill analysis.",
+            "Add projects and certifications to improve placement readiness.",
+            "Complete your learning roadmap to increase your career match."
+        ];
+
+        document.getElementById("tips").innerHTML = tips.map(x =>
+            `<div class="tip"><i class="fa-solid fa-circle-check"></i><span>${x}</span></div>`
+        ).join("");
+
+        /* RESUME */
+        document.getElementById("resume").onchange = function() {
+            const file = this.files[0];
+            if (!file) return;
+            document.getElementById("fileName").textContent =
+                file.size > 5242880 ? "File must be below 5 MB." : "✓ " + file.name;
+        };
+
+        /* SAVE */
+        function saveProfile() {
+            const msg = document.createElement("div");
+            msg.textContent = "✓ Profile saved successfully";
+            Object.assign(msg.style, {
+                position: "fixed",
+                bottom: "25px",
+                right: "25px",
+                background: "#16a34a",
+                color: "#fff",
+                padding: "12px 18px",
+                borderRadius: "8px",
+                fontSize: "12px",
+                zIndex: "1000"
+            });
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2200);
+        }
+
+        /* LOGOUT */
+        function logout() {
+            localStorage.removeItem("user");
+            location.href = "/login";
+        }
+    </script>
+</body>
+
+</html>
