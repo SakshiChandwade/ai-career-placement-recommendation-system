@@ -1,5 +1,5 @@
-
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, send_from_directory, session, redirect
+from backend.routes.profile_routes import profile_bp
 from pathlib import Path
 
 from backend.routes.roadmap_routes import roadmap_bp
@@ -8,18 +8,38 @@ from backend.routes.recommendation_routes import recommendation_bp
 from backend.routes.auth_routes import auth_bp
 
 
+# ============================================================
+# FLASK APP
+# ============================================================
+
 app = Flask(__name__)
 
-# Project directories
+# Secret key for Flask session
+app.secret_key = "career_recommendation_secret_key"
+
+
+# ============================================================
+# PROJECT DIRECTORIES
+# ============================================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 
-# Register blueprints
+
+# ============================================================
+# REGISTER BLUEPRINTS
+# ============================================================
+
 app.register_blueprint(roadmap_bp)
 app.register_blueprint(progress_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(recommendation_bp)
+app.register_blueprint(profile_bp)
 
+
+# ============================================================
+# HOME
+# ============================================================
 
 @app.route("/")
 def home():
@@ -28,6 +48,10 @@ def home():
     })
 
 
+# ============================================================
+# API TEST
+# ============================================================
+
 @app.route("/api/test")
 def test_api():
     return jsonify({
@@ -35,9 +59,15 @@ def test_api():
         "message": "Backend API is working!"
     })
 
+
+# ============================================================
+# REGISTER PAGE
+# ============================================================
+
 @app.route("/register")
 def register_page():
-    html_file = BASE_DIR / "frontend" / "register.html"
+
+    html_file = FRONTEND_DIR / "register.html"
 
     if not html_file.exists():
         return "ERROR: register.html file not found", 404
@@ -45,10 +75,16 @@ def register_page():
     return html_file.read_text(encoding="utf-8"), 200, {
         "Content-Type": "text/html; charset=utf-8"
     }
-    
+
+
+# ============================================================
+# LOGIN PAGE
+# ============================================================
+
 @app.route("/login")
 def login_page():
-    html_file = BASE_DIR / "frontend" / "login.html"
+
+    html_file = FRONTEND_DIR / "login.html"
 
     if not html_file.exists():
         return "ERROR: login.html file not found", 404
@@ -56,10 +92,20 @@ def login_page():
     return html_file.read_text(encoding="utf-8"), 200, {
         "Content-Type": "text/html; charset=utf-8"
     }
-    
+
+
+# ============================================================
+# DASHBOARD PAGE
+# ============================================================
+
 @app.route("/dashboard")
 def dashboard_page():
-    html_file = BASE_DIR / "frontend" / "dashboard.html"
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
+    html_file = FRONTEND_DIR / "dashboard.html"
 
     if not html_file.exists():
         return "ERROR: dashboard.html file not found", 404
@@ -67,27 +113,70 @@ def dashboard_page():
     return html_file.read_text(encoding="utf-8"), 200, {
         "Content-Type": "text/html; charset=utf-8"
     }
+
+
+# ============================================================
+# PROFILE PAGE
+# ============================================================
+
 @app.route("/profile")
 def profile_page():
-    html_file = BASE_DIR / "frontend" / "profile.html"
 
-    if not html_file.exists():
-        return "ERROR: profile.html file not found", 404
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
 
-    return html_file.read_text(encoding="utf-8"), 200, {
-        "Content-Type": "text/html; charset=utf-8"
-    }
+    return send_page("profile.html")
+
+
+# ============================================================
+# ROADMAP PAGE
+# ============================================================
 
 @app.route("/roadmap")
 def roadmap_page():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
     return send_page("roadmap.html")
+
+
+# ============================================================
+# CAREER AI PAGE
+# ============================================================
 
 @app.route("/career-ai")
 def career_ai_page():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
     return send_page("career_ai.html")
 
 
+# ============================================================
+# LOGOUT
+# ============================================================
+
+@app.route("/logout")
+def logout():
+
+    # Remove all session data
+    session.clear()
+
+    # Redirect user to login page
+    return redirect("/login")
+
+
+# ============================================================
+# SEND FRONTEND PAGE
+# ============================================================
+
 def send_page(filename):
+
     file_path = FRONTEND_DIR / filename
 
     if not file_path.exists():
@@ -98,6 +187,10 @@ def send_page(filename):
 
     return send_from_directory(FRONTEND_DIR, filename)
 
+
+# ============================================================
+# RUN APPLICATION
+# ============================================================
 
 if __name__ == "__main__":
     app.run(debug=True)

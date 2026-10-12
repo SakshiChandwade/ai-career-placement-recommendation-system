@@ -1,18 +1,31 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Learning Roadmap | Academia-Industry Portal</title>
+    <title>
+        Learning Roadmap | Academia-Industry Portal
+    </title>
+
 
     <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
         
          :root {
             --primary: #173b70;
@@ -23,31 +36,36 @@
             --success-light: #eaf8f0;
             --warning: #d97706;
             --warning-light: #fff7e8;
+            --danger: #b42318;
+            --danger-light: #fff1f0;
             --text: #172033;
             --muted: #64748b;
             --border: #e5eaf1;
-            --bg: #f5f7fb;
+            --background: #f5f7fb;
             --white: #ffffff;
-            --shadow: 0 8px 25px rgba(15, 35, 70, 0.08);
+            --shadow: 0 8px 25px rgba( 15, 35, 70, 0.08);
         }
+        /* =====================================================
+           BODY
+        ===================================================== */
         
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            background: var(--bg);
+            background: var(--background);
             color: var(--text);
             min-height: 100vh;
         }
-        /* =========================
+        /* =====================================================
            APP
-        ========================= */
+        ===================================================== */
         
         .app {
             display: flex;
             min-height: 100vh;
         }
-        /* =========================
+        /* =====================================================
            SIDEBAR
-        ========================= */
+        ===================================================== */
         
         .sidebar {
             width: 250px;
@@ -60,13 +78,16 @@
             padding: 22px 15px;
             z-index: 100;
         }
+        /* =====================================================
+           BRAND
+        ===================================================== */
         
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
             padding: 5px 10px 25px;
-            border-bottom: 1px solid rgba(255, 255, 255, .12);
+            border-bottom: 1px solid rgba( 255, 255, 255, .12);
             margin-bottom: 20px;
         }
         
@@ -74,7 +95,7 @@
             width: 42px;
             height: 42px;
             border-radius: 11px;
-            background: rgba(255, 255, 255, .15);
+            background: rgba( 255, 255, 255, .15);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -91,6 +112,9 @@
             opacity: .7;
             margin-top: 2px;
         }
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
         
         .nav-title {
             font-size: 10px;
@@ -105,7 +129,7 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: rgba(255, 255, 255, .75);
+            color: rgba( 255, 255, 255, .75);
             padding: 11px 12px;
             border-radius: 9px;
             margin-bottom: 4px;
@@ -114,12 +138,12 @@
         }
         
         .nav-item:hover {
-            background: rgba(255, 255, 255, .09);
+            background: rgba( 255, 255, 255, .09);
             color: white;
         }
         
         .nav-item.active {
-            background: rgba(255, 255, 255, .15);
+            background: rgba( 255, 255, 255, .15);
             color: white;
             font-weight: 600;
         }
@@ -129,6 +153,9 @@
             text-align: center;
             font-size: 16px;
         }
+        /* =====================================================
+           SIDEBAR BOTTOM
+        ===================================================== */
         
         .sidebar-bottom {
             position: absolute;
@@ -140,8 +167,8 @@
         .logout-btn {
             width: 100%;
             border: none;
-            background: rgba(255, 255, 255, .08);
-            color: rgba(255, 255, 255, .8);
+            background: rgba( 255, 255, 255, .08);
+            color: rgba( 255, 255, 255, .8);
             padding: 11px;
             border-radius: 9px;
             cursor: pointer;
@@ -149,25 +176,25 @@
         }
         
         .logout-btn:hover {
-            background: rgba(255, 255, 255, .15);
+            background: rgba( 255, 255, 255, .15);
             color: white;
         }
         
         .logout-mobile {
             display: none;
         }
-        /* =========================
+        /* =====================================================
            MAIN
-        ========================= */
+        ===================================================== */
         
         .main {
             margin-left: 250px;
-            width: calc(100% - 250px);
+            width: calc( 100% - 250px);
             min-height: 100vh;
         }
-        /* =========================
+        /* =====================================================
            TOPBAR
-        ========================= */
+        ===================================================== */
         
         .topbar {
             height: 70px;
@@ -207,6 +234,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 16px;
         }
         
         .avatar {
@@ -226,30 +254,30 @@
             font-size: 13px;
             font-weight: 600;
         }
-        /* =========================
+        /* =====================================================
            CONTENT
-        ========================= */
+        ===================================================== */
         
         .content {
             padding: 30px;
             max-width: 1400px;
             margin: auto;
         }
-        /* =========================
+        /* =====================================================
            HERO
-        ========================= */
+        ===================================================== */
         
         .hero {
             background: linear-gradient( 135deg, #173b70, #24569a);
             border-radius: 17px;
-            padding: 28px 32px;
+            padding: 30px 32px;
             color: white;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 25px;
             margin-bottom: 23px;
-            box-shadow: 0 12px 30px rgba(23, 59, 112, .18);
+            box-shadow: 0 12px 30px rgba( 23, 59, 112, .18);
             overflow: hidden;
             position: relative;
         }
@@ -260,7 +288,7 @@
             width: 230px;
             height: 230px;
             border-radius: 50%;
-            border: 38px solid rgba(255, 255, 255, .05);
+            border: 38px solid rgba( 255, 255, 255, .05);
             right: -70px;
             top: -85px;
         }
@@ -273,20 +301,20 @@
         .hero-label {
             display: inline-flex;
             padding: 6px 11px;
-            background: rgba(255, 255, 255, .12);
+            background: rgba( 255, 255, 255, .12);
             border-radius: 20px;
             font-size: 11px;
             margin-bottom: 11px;
         }
         
         .hero h2 {
-            font-size: 26px;
-            margin-bottom: 7px;
+            font-size: 27px;
+            margin-bottom: 8px;
         }
         
         .hero p {
-            max-width: 650px;
-            color: rgba(255, 255, 255, .82);
+            max-width: 700px;
+            color: rgba( 255, 255, 255, .82);
             font-size: 13px;
             line-height: 1.6;
         }
@@ -294,18 +322,18 @@
         .hero-icon {
             position: relative;
             z-index: 2;
-            width: 72px;
-            height: 72px;
+            width: 75px;
+            height: 75px;
             border-radius: 18px;
-            background: rgba(255, 255, 255, .12);
+            background: rgba( 255, 255, 255, .12);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 35px;
         }
-        /* =========================
-           CONTROL PANEL
-        ========================= */
+        /* =====================================================
+           CAREER SELECTOR
+        ===================================================== */
         
         .control-panel {
             background: white;
@@ -331,7 +359,7 @@
         
         select {
             flex: 1;
-            max-width: 480px;
+            max-width: 600px;
             height: 43px;
             border: 1px solid #d7dee9;
             border-radius: 8px;
@@ -352,31 +380,62 @@
             border-radius: 8px;
             background: var(--primary);
             color: white;
-            padding: 0 18px;
+            padding: 0 20px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            transition: .2s;
         }
         
         .view-btn:hover {
             background: var(--primary-dark);
         }
-        /* =========================
-           PROGRESS SUMMARY
-        ========================= */
+        
+        .view-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+        
+        .message {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .message.success {
+            background: var(--success-light);
+            color: var(--success);
+            border-color: #b8e3ca;
+        }
+        
+        .message.error {
+            color: var(--danger);
+            background: var(--danger-light);
+            border-color: #f3c6c1;
+        }
+        /* =====================================================
+           PROGRESS GRID
+        ===================================================== */
         
         .progress-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-columns: repeat( 3, 1fr);
             gap: 15px;
-            margin-bottom: 25px;
+            margin-bottom: 27px;
         }
         
         .progress-card {
             background: white;
             border: 1px solid var(--border);
             border-radius: 13px;
-            padding: 18px;
+            padding: 19px;
             box-shadow: var(--shadow);
         }
         
@@ -387,7 +446,7 @@
         }
         
         .progress-card-value {
-            font-size: 22px;
+            font-size: 23px;
             font-weight: 700;
             color: var(--primary);
         }
@@ -418,9 +477,9 @@
             border-radius: 20px;
             transition: width .5s ease;
         }
-        /* =========================
+        /* =====================================================
            ROADMAP HEADER
-        ========================= */
+        ===================================================== */
         
         .roadmap-header {
             display: flex;
@@ -441,20 +500,16 @@
         }
         
         .status-badge {
-            padding: 7px 11px;
+            padding: 7px 12px;
             background: var(--primary-light);
             color: var(--primary);
             border-radius: 7px;
             font-size: 11px;
             font-weight: 600;
         }
-        /* =========================
-           ROADMAP
-        ========================= */
-        
-        #roadmap {
-            position: relative;
-        }
+        /* =====================================================
+           TIMELINE
+        ===================================================== */
         
         .timeline {
             position: relative;
@@ -469,10 +524,13 @@
             width: 2px;
             background: #dce3ee;
         }
+        /* =====================================================
+           STAGE
+        ===================================================== */
         
         .stage {
             position: relative;
-            margin-bottom: 17px;
+            margin-bottom: 18px;
             padding-left: 62px;
         }
         
@@ -499,6 +557,9 @@
             background: var(--success);
             color: white;
         }
+        /* =====================================================
+           STAGE CARD
+        ===================================================== */
         
         .stage-card {
             background: white;
@@ -517,14 +578,19 @@
         .stage-top {
             display: flex;
             justify-content: space-between;
-            gap: 15px;
             align-items: flex-start;
+            gap: 15px;
         }
         
         .stage-title {
             color: var(--primary);
             font-size: 16px;
             margin-bottom: 5px;
+        }
+        
+        .stage.completed .stage-title {
+            text-decoration: line-through;
+            opacity: .6;
         }
         
         .stage-topic {
@@ -546,10 +612,13 @@
             background: var(--success-light);
             color: var(--success);
         }
+        /* =====================================================
+           STAGE DETAILS
+        ===================================================== */
         
         .stage-details {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat( 2, 1fr);
             gap: 10px;
             margin-top: 17px;
         }
@@ -558,7 +627,7 @@
             background: #f8fafc;
             border: 1px solid #edf0f5;
             border-radius: 9px;
-            padding: 11px;
+            padding: 12px;
         }
         
         .detail-label {
@@ -567,7 +636,7 @@
             color: #8a96a8;
             text-transform: uppercase;
             letter-spacing: .4px;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
         
         .detail-value {
@@ -575,6 +644,9 @@
             color: #344054;
             line-height: 1.5;
         }
+        /* =====================================================
+           STAGE FOOTER
+        ===================================================== */
         
         .stage-footer {
             display: flex;
@@ -601,40 +673,20 @@
             accent-color: var(--success);
             cursor: pointer;
         }
-        
-        .stage.completed .stage-title {
-            text-decoration: line-through;
-            opacity: .65;
-        }
-        /* =========================
-           MESSAGE
-        ========================= */
-        
-        .message {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 15px;
-            margin-bottom: 18px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-        
-        .message.error {
-            color: #b42318;
-            background: #fff1f0;
-            border-color: #f3c6c1;
-        }
+        /* =====================================================
+           LOADING
+        ===================================================== */
         
         .loading {
             display: flex;
             align-items: center;
-            gap: 9px;
+            justify-content: center;
+            gap: 10px;
         }
         
         .loader {
-            width: 15px;
-            height: 15px;
+            width: 16px;
+            height: 16px;
             border: 2px solid #dbe3ef;
             border-top-color: var(--primary);
             border-radius: 50%;
@@ -646,36 +698,38 @@
                 transform: rotate(360deg);
             }
         }
-        /* =========================
-           EMPTY
-        ========================= */
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
         
         .empty-state {
             background: white;
             border: 1px solid var(--border);
             border-radius: 14px;
             text-align: center;
-            padding: 50px 20px;
+            padding: 55px 20px;
             box-shadow: var(--shadow);
         }
         
         .empty-icon {
-            font-size: 38px;
-            margin-bottom: 10px;
+            font-size: 40px;
+            margin-bottom: 11px;
         }
         
         .empty-state h3 {
             color: var(--primary);
             margin-bottom: 7px;
+            font-size: 17px;
         }
         
         .empty-state p {
             color: var(--muted);
             font-size: 12px;
+            line-height: 1.5;
         }
-        /* =========================
+        /* =====================================================
            FOOTER
-        ========================= */
+        ===================================================== */
         
         .footer {
             text-align: center;
@@ -683,9 +737,9 @@
             font-size: 10px;
             margin: 28px 0 8px;
         }
-        /* =========================
-           RESPONSIVE
-        ========================= */
+        /* =====================================================
+           RESPONSIVE 900
+        ===================================================== */
         
         @media (max-width: 900px) {
             .progress-grid {
@@ -698,6 +752,9 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* =====================================================
+           RESPONSIVE 750
+        ===================================================== */
         
         @media (max-width: 750px) {
             .sidebar {
@@ -727,7 +784,7 @@
             }
             .main {
                 margin-left: 70px;
-                width: calc(100% - 70px);
+                width: calc( 100% - 70px);
             }
             .content {
                 padding: 20px 15px;
@@ -742,6 +799,9 @@
                 display: none;
             }
         }
+        /* =====================================================
+           RESPONSIVE 550
+        ===================================================== */
         
         @media (max-width: 550px) {
             .hero {
@@ -790,17 +850,22 @@
             }
         }
     </style>
+
 </head>
+
 
 <body>
 
+
     <div class="app">
 
-        <!-- =========================
+
+        <!-- =====================================================
          SIDEBAR
-    ========================== -->
+    ====================================================== -->
 
         <aside class="sidebar">
+
 
             <div class="brand">
 
@@ -809,81 +874,169 @@
                 </div>
 
                 <div class="brand-text">
-                    <h2>Academia–Industry</h2>
-                    <p>Collaboration Portal</p>
+
+                    <h2>
+                        Academia–Industry
+                    </h2>
+
+                    <p>
+                        Collaboration Portal
+                    </p>
+
                 </div>
 
             </div>
+
 
             <div class="nav-title">
                 Main Menu
             </div>
 
+
             <a href="/dashboard" class="nav-item">
-                <span class="nav-icon">▦</span>
-                <span>Dashboard</span>
+
+                <span class="nav-icon">
+                ▦
+            </span>
+
+                <span>
+                Dashboard
+            </span>
+
             </a>
+
 
             <a href="/profile" class="nav-item">
-                <span class="nav-icon">◯</span>
-                <span>My Profile</span>
+
+                <span class="nav-icon">
+                ◯
+            </span>
+
+                <span>
+                My Profile
+            </span>
+
             </a>
+
 
             <a href="/skill_mapping" class="nav-item">
-                <span class="nav-icon">✓</span>
-                <span>Skill Mapping</span>
+
+                <span class="nav-icon">
+                ✓
+            </span>
+
+                <span>
+                Skill Mapping
+            </span>
+
             </a>
+
 
             <a href="/career_ai" class="nav-item">
-                <span class="nav-icon">✦</span>
-                <span>Career Recommendation</span>
+
+                <span class="nav-icon">
+                ✦
+            </span>
+
+                <span>
+                Career Recommendation
+            </span>
+
             </a>
+
 
             <a href="/resume_analyzer" class="nav-item">
-                <span class="nav-icon">▤</span>
-                <span>Resume Analyzer</span>
+
+                <span class="nav-icon">
+                ▤
+            </span>
+
+                <span>
+                Resume Analyzer
+            </span>
+
             </a>
+
 
             <a href="/jobs" class="nav-item">
-                <span class="nav-icon">▣</span>
-                <span>Jobs & Internships</span>
+
+                <span class="nav-icon">
+                ▣
+            </span>
+
+                <span>
+                Jobs & Internships
+            </span>
+
             </a>
+
 
             <a href="/my_jobs" class="nav-item">
-                <span class="nav-icon">♡</span>
-                <span>My Applications</span>
+
+                <span class="nav-icon">
+                ♡
+            </span>
+
+                <span>
+                My Applications
+            </span>
+
             </a>
 
+
             <a href="/roadmap" class="nav-item active">
-                <span class="nav-icon">↗</span>
-                <span>Learning Roadmap</span>
+
+                <span class="nav-icon">
+                ↗
+            </span>
+
+                <span>
+                Learning Roadmap
+            </span>
+
             </a>
+
 
             <div class="sidebar-bottom">
 
                 <button class="logout-btn" onclick="logout()">
-                <span>↪ &nbsp; Logout</span>
-                <b class="logout-mobile">↪</b>
+
+                <span>
+                    ↪ &nbsp; Logout
+                </span>
+
+                <b class="logout-mobile">
+                    ↪
+                </b>
+
             </button>
 
             </div>
 
+
         </aside>
 
 
-        <!-- =========================
+
+        <!-- =====================================================
          MAIN
-    ========================== -->
+    ====================================================== -->
 
         <main class="main">
 
-            <!-- TOPBAR -->
+
+            <!-- =================================================
+             TOPBAR
+        ================================================== -->
 
             <header class="topbar">
 
+
                 <div class="page-title">
 
-                    <h1>Learning Roadmap</h1>
+                    <h1>
+                        Learning Roadmap
+                    </h1>
 
                     <p>
                         Build the skills required for your target career
@@ -891,136 +1044,192 @@
 
                 </div>
 
+
                 <div class="top-user">
+
 
                     <div class="notification">
                         🔔
                     </div>
 
+
                     <div class="avatar" id="userAvatar">
-                        SC
+                        ST
                     </div>
+
 
                     <div class="user-name" id="userName">
                         Student
                     </div>
 
+
                 </div>
+
 
             </header>
 
 
-            <!-- CONTENT -->
+
+            <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
 
             <section class="content">
 
-                <!-- HERO -->
+
+                <!-- =================================================
+                 HERO
+            ================================================== -->
 
                 <div class="hero">
 
+
                     <div class="hero-content">
 
+
                         <div class="hero-label">
+
                             🗺️ Personalized Learning Path
+
                         </div>
+
 
                         <h2>
                             Build Your Career Step by Step
                         </h2>
 
+
                         <p>
+
                             Follow a structured learning roadmap based on your target career. Learn essential skills, complete practical projects and track your progress toward placement readiness.
+
                         </p>
 
+
                     </div>
+
 
                     <div class="hero-icon">
                         🧭
                     </div>
 
+
                 </div>
 
 
-                <!-- CAREER SELECTOR -->
+
+                <!-- =================================================
+                 CAREER SELECTOR
+            ================================================== -->
 
                 <div class="control-panel">
 
+
                     <div class="control-title">
+
                         Select Your Target Career
+
                     </div>
+
 
                     <div class="control-row">
 
+
                         <select id="career">
-                        <option value="Machine Learning Engineer">
-                            Machine Learning Engineer
+
+                        <option value="">
+                            Loading careers...
                         </option>
+
                     </select>
 
-                        <button class="view-btn" onclick="loadRoadmap()">
+
+                        <button id="viewRoadmapBtn" class="view-btn" onclick="loadRoadmap()">
 
                         View Roadmap →
 
                     </button>
 
+
                     </div>
+
 
                 </div>
 
 
-                <!-- MESSAGE -->
+
+                <!-- =================================================
+                 MESSAGE
+            ================================================== -->
 
                 <div id="message" class="message" style="display:none;">
                 </div>
 
 
-                <!-- PROGRESS SUMMARY -->
+
+                <!-- =================================================
+                 PROGRESS SUMMARY
+            ================================================== -->
 
                 <div class="progress-grid">
 
+
                     <div class="progress-card">
+
 
                         <div class="progress-card-label">
                             Total Stages
                         </div>
 
+
                         <div class="progress-card-value" id="totalStages">
                             0
                         </div>
+
 
                         <small>
                         Learning stages
                     </small>
 
+
                     </div>
 
 
+
                     <div class="progress-card">
+
 
                         <div class="progress-card-label">
                             Completed
                         </div>
 
+
                         <div class="progress-card-value" id="completedStages">
                             0
                         </div>
+
 
                         <small>
                         Stages completed
                     </small>
 
+
                     </div>
 
 
+
                     <div class="progress-card">
+
 
                         <div class="progress-card-label">
                             Overall Progress
                         </div>
 
+
                         <div class="progress-card-value" id="progressPercentage">
                             0%
                         </div>
+
 
                         <div class="overall-progress">
 
@@ -1033,14 +1242,20 @@
 
                         </div>
 
+
                     </div>
+
 
                 </div>
 
 
-                <!-- ROADMAP HEADER -->
+
+                <!-- =================================================
+                 ROADMAP HEADER
+            ================================================== -->
 
                 <div class="roadmap-header">
+
 
                     <div>
 
@@ -1054,100 +1269,177 @@
 
                     </div>
 
+
                     <div class="status-badge" id="roadmapStatus">
                         Not Started
                     </div>
 
+
                 </div>
 
 
-                <!-- ROADMAP -->
+
+                <!-- =================================================
+                 ROADMAP CONTAINER
+            ================================================== -->
 
                 <div id="roadmap">
 
+
                     <div class="empty-state">
+
 
                         <div class="empty-icon">
                             🗺️
                         </div>
 
+
                         <h3>
                             Select a Career
                         </h3>
+
 
                         <p>
                             Choose your target career to view the learning roadmap.
                         </p>
 
+
                     </div>
 
+
                 </div>
 
+
+
+                <!-- =================================================
+                 FOOTER
+            ================================================== -->
 
                 <div class="footer">
+
                     Academia–Industry Collaboration Portal • AI-powered skill development
+
                 </div>
+
 
             </section>
 
+
         </main>
+
 
     </div>
 
 
+
     <script>
-        /* ==========================================
-                               USER
-                            ========================================== */
+        /* =========================================================
+                           USER DATA
+                        ========================================================= */
 
         const user =
             JSON.parse(
                 localStorage.getItem("user") || "{}"
             );
 
+
+        /* =========================================================
+           USER NAME
+        ========================================================= */
+
         const userName =
-            user.full_name || "Student";
+            user.full_name ||
+            user.name ||
+            "Student";
+
+
+        /* =========================================================
+           STUDENT ID
+        ========================================================= */
+
+        let currentStudentId =
+            user.id ||
+            user.student_id ||
+            user.user_id ||
+            null;
+
+
+        console.log(
+            "Logged-in User:",
+            user
+        );
+
+        console.log(
+            "Student ID:",
+            currentStudentId
+        );
+
+
+        /* =========================================================
+           GLOBAL VARIABLES
+        ========================================================= */
+
+        let currentRoadmap = [];
+
+        let currentCareerId = null;
+
+
+        /* =========================================================
+           SET USER UI
+        ========================================================= */
 
         document.getElementById(
-            "userName"
-        ).textContent = userName;
+                "userName"
+            ).textContent =
+            userName;
+
 
         document.getElementById(
-            "userAvatar"
-        ).textContent = getInitials(userName);
+                "userAvatar"
+            ).textContent =
+            getInitials(userName);
 
+
+        /* =========================================================
+           GET INITIALS
+        ========================================================= */
 
         function getInitials(name) {
 
-            const words =
-                name.trim().split(" ");
+            if (!name ||
+                !name.trim()
+            ) {
 
-            if (words.length === 1) {
+                return "ST";
+            }
+
+
+            const words =
+                name
+                .trim()
+                .split(/\s+/);
+
+
+            if (
+                words.length === 1
+            ) {
 
                 return words[0]
                     .substring(0, 2)
                     .toUpperCase();
-
             }
+
 
             return (
                 words[0][0] +
                 words[words.length - 1][0]
             ).toUpperCase();
-
         }
 
 
-        /* ==========================================
-           ROADMAP DATA
-        ========================================== */
-
-        let currentRoadmap = [];
-
-
-        /* ==========================================
-           MESSAGE
-        ========================================== */
+        /* =========================================================
+           SHOW MESSAGE
+        ========================================================= */
 
         function showMessage(
             text,
@@ -1155,28 +1447,307 @@
         ) {
 
             const message =
-                document.getElementById("message");
+                document.getElementById(
+                    "message"
+                );
 
-            message.style.display = "block";
+
+            message.style.display =
+                "block";
+
 
             message.className =
                 `message ${type}`;
 
-            message.textContent = text;
 
+            message.textContent =
+                text;
         }
 
 
-        /* ==========================================
+        /* =========================================================
+           HIDE MESSAGE
+        ========================================================= */
+
+        function hideMessage() {
+
+            const message =
+                document.getElementById(
+                    "message"
+                );
+
+
+            message.style.display =
+                "none";
+        }
+
+
+        /* =========================================================
+           LOAD CAREERS
+        ========================================================= */
+
+        async function loadCareers() {
+
+            const careerSelect =
+                document.getElementById(
+                    "career"
+                );
+
+
+            try {
+
+                careerSelect.innerHTML = `
+
+            <option value="">
+                Loading careers...
+            </option>
+
+        `;
+
+
+                const response =
+                    await fetch(
+                        "/api/careers"
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Careers API:",
+                    data
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error ||
+                        data.message ||
+                        "Unable to load careers"
+                    );
+                }
+
+
+                careerSelect.innerHTML = "";
+
+
+                if (!data.careers ||
+                    data.careers.length === 0
+                ) {
+
+                    careerSelect.innerHTML = `
+
+                <option value="">
+                    No careers available
+                </option>
+
+            `;
+
+                    return;
+                }
+
+
+                /* ================================================
+                   ADD CAREERS
+                ================================================= */
+
+                data.careers.forEach(
+                    career => {
+
+                        const option =
+                            document.createElement(
+                                "option"
+                            );
+
+
+                        option.value =
+                            career.role_name;
+
+
+                        option.textContent =
+                            `${career.role_name} (${career.branch || "General"})`;
+
+
+                        option.dataset.careerId =
+                            career.id;
+
+
+                        careerSelect.appendChild(
+                            option
+                        );
+
+                    }
+                );
+
+
+                /* ================================================
+                   DEFAULT CAREER
+                ================================================= */
+
+                const dataScientist = [...careerSelect.options]
+                    .find(
+                        option =>
+                        option.value ===
+                        "Data Scientist"
+                    );
+
+
+                if (dataScientist) {
+
+                    careerSelect.value =
+                        "Data Scientist";
+
+                } else {
+
+                    careerSelect.selectedIndex =
+                        0;
+                }
+
+
+                console.log(
+                    "Default career:",
+                    careerSelect.value
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Career Loading Error:",
+                    error
+                );
+
+
+                careerSelect.innerHTML = `
+
+            <option value="">
+                Unable to load careers
+            </option>
+
+        `;
+
+
+                showMessage(
+                    "Unable to load careers: " +
+                    error.message,
+                    "error"
+                );
+            }
+        }
+
+
+        /* =========================================================
            LOAD ROADMAP
-        ========================================== */
+        ========================================================= */
 
         async function loadRoadmap() {
 
-            const career =
+            const careerSelect =
                 document.getElementById(
                     "career"
-                ).value;
+                );
+
+
+            const button =
+                document.getElementById(
+                    "viewRoadmapBtn"
+                );
+
+
+            const career =
+                careerSelect.value;
+
+
+            /* =====================================================
+               VALIDATE CAREER
+            ===================================================== */
+
+            if (!career) {
+
+                showMessage(
+                    "Please select a target career.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            /* =====================================================
+               VALIDATE STUDENT
+            ===================================================== */
+
+            if (!currentStudentId) {
+
+                showMessage(
+                    "Student information not found. Please login again.",
+                    "error"
+                );
+
+                console.error(
+                    "Student ID is missing from localStorage."
+                );
+
+                return;
+            }
+
+
+            /* =====================================================
+               GET CAREER ID
+            ===================================================== */
+
+            const selectedOption =
+                careerSelect.options[
+                    careerSelect.selectedIndex
+                ];
+
+
+            currentCareerId =
+                Number(
+                    selectedOption.dataset.careerId
+                );
+
+
+            if (!currentCareerId) {
+
+                showMessage(
+                    "Career ID not found.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            console.log(
+                "Student ID:",
+                currentStudentId
+            );
+
+            console.log(
+                "Career ID:",
+                currentCareerId
+            );
+
+            console.log(
+                "Career:",
+                career
+            );
+
+
+            /* =====================================================
+               DISABLE BUTTON
+            ===================================================== */
+
+            button.disabled =
+                true;
+
+            button.textContent =
+                "Loading...";
+
 
             const container =
                 document.getElementById(
@@ -1185,21 +1756,22 @@
 
 
             container.innerHTML = `
-            <div class="empty-state">
 
-                <div class="loading"
-                     style="justify-content:center;">
+        <div class="empty-state">
 
-                    <span class="loader"></span>
+            <div class="loading">
 
-                    <span>
-                        Loading your learning roadmap...
-                    </span>
+                <span class="loader"></span>
 
-                </div>
+                <span>
+                    Loading your learning roadmap...
+                </span>
 
             </div>
-        `;
+
+        </div>
+
+    `;
 
 
             showMessage(
@@ -1209,42 +1781,56 @@
 
             try {
 
-                const url =
-                    `/api/roadmap?career=${encodeURIComponent(career)}`;
 
+                /* =================================================
+                   STEP 1
+                   GET ROADMAP
+                ================================================= */
 
-                const response =
-                    await fetch(url);
-
-
-                const data =
-                    await response.json();
-
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        data.message ||
-                        "Unable to load roadmap"
+                const roadmapResponse =
+                    await fetch(
+                        `/api/roadmap?career=${encodeURIComponent(career)}`
                     );
 
+
+                const roadmapData =
+                    await roadmapResponse.json();
+
+
+                console.log(
+                    "Roadmap API:",
+                    roadmapData
+                );
+
+
+                if (!roadmapResponse.ok) {
+
+                    throw new Error(
+                        roadmapData.error ||
+                        roadmapData.message ||
+                        "Unable to load roadmap"
+                    );
                 }
 
 
                 currentRoadmap =
-                    data.roadmap || [];
+                    roadmapData.roadmap || [];
 
 
-                /* Update title */
+                /* =================================================
+                   UPDATE CAREER TITLE
+                ================================================= */
 
                 document.getElementById(
                         "roadmapTitle"
                     ).textContent =
-                    data.career ||
+                    roadmapData.career ||
                     career;
 
 
-                /* Update total */
+                /* =================================================
+                   UPDATE TOTAL STAGES
+                ================================================= */
 
                 document.getElementById(
                         "totalStages"
@@ -1252,20 +1838,91 @@
                     currentRoadmap.length;
 
 
-                /* Reset progress */
+                /* =================================================
+                   STEP 2
+                   GET SAVED PROGRESS
+                ================================================= */
+
+                const progressResponse =
+                    await fetch(
+                        `/api/progress?student_id=${encodeURIComponent(currentStudentId)}&career_id=${encodeURIComponent(currentCareerId)}`
+                    );
+
+
+                const progressData =
+                    await progressResponse.json();
+
+
+                console.log(
+                    "Progress API:",
+                    progressData
+                );
+
+
+                if (!progressResponse.ok) {
+
+                    throw new Error(
+                        progressData.error ||
+                        progressData.message ||
+                        "Unable to load saved progress"
+                    );
+                }
+
+
+                /* =================================================
+                   STEP 3
+                   CREATE PROGRESS MAP
+                ================================================= */
+
+                const progressMap = {};
+
+
+                (
+                    progressData.progress || []
+                ).forEach(
+                    item => {
+
+                        progressMap[
+                                Number(
+                                    item.stage_number
+                                )
+                            ] =
+                            Number(
+                                item.is_completed
+                            ) === 1;
+
+                    }
+                );
+
+
+                console.log(
+                    "Progress Map:",
+                    progressMap
+                );
+
+
+                /* =================================================
+                   STEP 4
+                   RENDER ROADMAP
+                ================================================= */
+
+                renderRoadmap(
+                    currentRoadmap,
+                    progressMap
+                );
+
+
+                /* =================================================
+                   STEP 5
+                   UPDATE PROGRESS
+                ================================================= */
 
                 updateProgress();
 
 
-                /* Render */
-
-                renderRoadmap(
-                    currentRoadmap
-                );
-
-
                 showMessage(
-                    `${currentRoadmap.length} learning stages available for ${data.career || career}.`
+                    `${currentRoadmap.length} learning stages available for ${roadmapData.career || career}.`,
+                    "success"
                 );
 
 
@@ -1285,36 +1942,45 @@
 
                 container.innerHTML = `
 
-                <div class="empty-state">
+            <div class="empty-state">
 
-                    <div class="empty-icon">
-                        ⚠️
-                    </div>
-
-                    <h3>
-                        Unable to Load Roadmap
-                    </h3>
-
-                    <p>
-                        ${escapeHTML(
-                            error.message
-                        )}
-                    </p>
-
+                <div class="empty-icon">
+                    ⚠️
                 </div>
-            `;
 
+                <h3>
+                    Unable to Load Roadmap
+                </h3>
+
+                <p>
+                    ${escapeHTML(
+                        error.message
+                    )}
+                </p>
+
+            </div>
+
+        `;
+
+
+            } finally {
+
+                button.disabled =
+                    false;
+
+                button.textContent =
+                    "View Roadmap →";
             }
-
         }
 
 
-        /* ==========================================
+        /* =========================================================
            RENDER ROADMAP
-        ========================================== */
+        ========================================================= */
 
         function renderRoadmap(
-            roadmap
+            roadmap,
+            progressMap = {}
         ) {
 
             const container =
@@ -1323,39 +1989,48 @@
                 );
 
 
+            /* =====================================================
+               NO ROADMAP
+            ===================================================== */
+
             if (!roadmap ||
                 roadmap.length === 0
             ) {
 
                 container.innerHTML = `
 
-                <div class="empty-state">
+            <div class="empty-state">
 
-                    <div class="empty-icon">
-                        📚
-                    </div>
-
-                    <h3>
-                        No Roadmap Available
-                    </h3>
-
-                    <p>
-                        No learning roadmap has been configured
-                        for this career yet.
-                    </p>
-
+                <div class="empty-icon">
+                    📚
                 </div>
-            `;
+
+                <h3>
+                    No Roadmap Available
+                </h3>
+
+                <p>
+                    No learning roadmap has been configured
+                    for this career yet.
+                </p>
+
+            </div>
+
+        `;
 
                 return;
-
             }
 
+
+            /* =====================================================
+               CREATE TIMELINE
+            ===================================================== */
 
             const timeline =
                 document.createElement(
                     "div"
                 );
+
 
             timeline.className =
                 "timeline";
@@ -1364,67 +2039,99 @@
             roadmap.forEach(
                 (stage, index) => {
 
-                    const card =
+                    const stageCard =
                         createStageCard(
                             stage,
-                            index
+                            index,
+                            progressMap
                         );
 
-                    timeline.appendChild(card);
 
+                    timeline.appendChild(
+                        stageCard
+                    );
                 }
             );
 
 
-            container.innerHTML = "";
+            container.innerHTML =
+                "";
+
 
             container.appendChild(
                 timeline
             );
-
         }
 
 
-        /* ==========================================
+        /* =========================================================
            CREATE STAGE CARD
-        ========================================== */
+        ========================================================= */
 
         function createStageCard(
             stage,
-            index
+            index,
+            progressMap
         ) {
+
+            const stageNumber =
+                Number(
+                    stage.stage_number ||
+                    index + 1
+                );
+
+
+            const completed =
+                progressMap[
+                    stageNumber
+                ] === true;
+
+
+            /* =====================================================
+               WRAPPER
+            ===================================================== */
 
             const wrapper =
                 document.createElement(
                     "div"
                 );
 
+
             wrapper.className =
                 "stage";
 
 
             wrapper.dataset.stage =
-                stage.stage_number ||
-                index + 1;
+                stageNumber;
 
 
-            const stageNumber =
+            /* =====================================================
+               STAGE NUMBER
+            ===================================================== */
+
+            const number =
                 document.createElement(
                     "div"
                 );
 
-            stageNumber.className =
+
+            number.className =
                 "stage-number";
 
-            stageNumber.textContent =
-                stage.stage_number ||
-                index + 1;
 
+            number.textContent =
+                stageNumber;
+
+
+            /* =====================================================
+               CARD
+            ===================================================== */
 
             const card =
                 document.createElement(
                     "div"
                 );
+
 
             card.className =
                 "stage-card";
@@ -1432,326 +2139,666 @@
 
             card.innerHTML = `
 
-            <div class="stage-top">
+        <div class="stage-top">
 
-                <div>
+            <div>
 
-                    <h3 class="stage-title">
-                        ${escapeHTML(
-                            stage.stage_title ||
-                            `Stage ${index + 1}`
-                        )}
-                    </h3>
+                <h3 class="stage-title">
 
-                    <div class="stage-topic">
-                        Topic:
-                        ${escapeHTML(
-                            stage.topic_name ||
-                            "General learning"
-                        )}
-                    </div>
+                    ${escapeHTML(
+                        stage.stage_title ||
+                        `Stage ${stageNumber}`
+                    )}
 
-                </div>
-
-                <div class="stage-status">
-                    Pending
-                </div>
-
-            </div>
+                </h3>
 
 
-            <div class="stage-details">
+                <div class="stage-topic">
 
-                <div class="detail-box">
-
-                    <span class="detail-label">
-                        Related Skill
-                    </span>
-
-                    <div class="detail-value">
-                        ${escapeHTML(
-                            stage.skill_name ||
-                            "General Skill"
-                        )}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <span class="detail-label">
-                        Prerequisite
-                    </span>
-
-                    <div class="detail-value">
-                        ${escapeHTML(
-                            stage.prerequisite ||
-                            "None specified"
-                        )}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <span class="detail-label">
-                        Practice Project
-                    </span>
-
-                    <div class="detail-value">
-                        ${escapeHTML(
-                            stage.project_idea ||
-                            "Not specified"
-                        )}
-                    </div>
-
-                </div>
-
-
-                <div class="detail-box">
-
-                    <span class="detail-label">
-                        Learning Focus
-                    </span>
-
-                    <div class="detail-value">
-                        Build practical knowledge and
-                        strengthen job-ready skills.
-                    </div>
+                    Topic:
+                    ${escapeHTML(
+                        stage.topic_name ||
+                        "General learning"
+                    )}
 
                 </div>
 
             </div>
 
 
-            <div class="stage-footer">
+            <div class="stage-status">
 
-                <label class="complete-label">
+                ${completed
+                    ? "Completed"
+                    : "Pending"}
 
-                    <input
-                        type="checkbox"
-                        class="complete-checkbox"
-                        onchange="toggleStage(this)"
-                    >
+            </div>
 
-                    Mark this stage as completed
+        </div>
 
-                </label>
 
-                <span style="font-size:10px;color:#98a2b3;">
-                    Stage ${stage.stage_number || index + 1}
+
+        <div class="stage-details">
+
+
+            <div class="detail-box">
+
+                <span class="detail-label">
+                    Related Skill
                 </span>
 
+                <div class="detail-value">
+
+                    ${escapeHTML(
+                        stage.skill_name ||
+                        "General Skill"
+                    )}
+
+                </div>
+
             </div>
-        `;
 
 
-        wrapper.appendChild(
-            stageNumber
+            <div class="detail-box">
+
+                <span class="detail-label">
+                    Prerequisite
+                </span>
+
+                <div class="detail-value">
+
+                    ${escapeHTML(
+                        stage.prerequisite ||
+                        "None specified"
+                    )}
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <span class="detail-label">
+                    Practice Project
+                </span>
+
+                <div class="detail-value">
+
+                    ${escapeHTML(
+                        stage.project_idea ||
+                        "Not specified"
+                    )}
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <span class="detail-label">
+                    Learning Focus
+                </span>
+
+                <div class="detail-value">
+
+                    Learn the required concepts,
+                    practice them and build
+                    job-ready skills.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="stage-footer">
+
+
+            <label class="complete-label">
+
+                <input
+                    type="checkbox"
+                    class="complete-checkbox"
+                    ${completed ? "checked" : ""}
+                    onchange="toggleStage(this)"
+                >
+
+                Mark this stage as completed
+
+            </label>
+
+
+            <span
+                style="
+                    font-size:10px;
+                    color:#98a2b3;
+                "
+            >
+
+                Stage ${stageNumber}
+
+            </span>
+
+
+        </div>
+
+    `;
+
+
+    /* =====================================================
+       COMPLETED CLASS
+    ===================================================== */
+
+    if (completed) {
+
+        wrapper.classList.add(
+            "completed"
         );
-
-        wrapper.appendChild(
-            card
-        );
-
-
-        return wrapper;
-
     }
 
 
-    /* ==========================================
-       TOGGLE STAGE
-    ========================================== */
+    wrapper.appendChild(
+        number
+    );
 
-    function toggleStage(
-        checkbox
-    ) {
 
-        const wrapper =
-            checkbox.closest(
-                ".stage"
+    wrapper.appendChild(
+        card
+    );
+
+
+    return wrapper;
+}
+
+
+/* =========================================================
+   TOGGLE STAGE
+========================================================= */
+
+async function toggleStage(
+    checkbox
+) {
+
+    const wrapper =
+        checkbox.closest(
+            ".stage"
+        );
+
+
+    const status =
+        wrapper.querySelector(
+            ".stage-status"
+        );
+
+
+    const stageNumber =
+        Number(
+            wrapper.dataset.stage
+        );
+
+
+    const stage =
+        currentRoadmap.find(
+            item =>
+                Number(
+                    item.stage_number
+                ) ===
+                stageNumber
+        );
+
+
+    /* =====================================================
+       VALIDATE STAGE
+    ===================================================== */
+
+    if (!stage) {
+
+        console.error(
+            "Stage not found:",
+            stageNumber
+        );
+
+        checkbox.checked =
+            !checkbox.checked;
+
+        return;
+    }
+
+
+    /* =====================================================
+       VALIDATE USER
+    ===================================================== */
+
+    if (!currentStudentId) {
+
+        checkbox.checked =
+            !checkbox.checked;
+
+        updateStageUI(
+            wrapper,
+            checkbox.checked
+        );
+
+        showMessage(
+            "Student ID not found. Please login again.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (!currentCareerId) {
+
+        checkbox.checked =
+            !checkbox.checked;
+
+        updateStageUI(
+            wrapper,
+            checkbox.checked
+        );
+
+        showMessage(
+            "Career ID not found.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       UPDATE UI IMMEDIATELY
+    ===================================================== */
+
+    updateStageUI(
+        wrapper,
+        checkbox.checked
+    );
+
+
+    updateProgress();
+
+
+    /* =====================================================
+       SAVE TO MYSQL
+    ===================================================== */
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/progress",
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            student_id:
+                                currentStudentId,
+
+                            career_id:
+                                currentCareerId,
+
+                            stage_number:
+                                stageNumber,
+
+                            topic_name:
+                                stage.topic_name ||
+                                "",
+
+                            is_completed:
+                                checkbox.checked
+
+                        })
+
+                }
             );
 
-        const status =
-            wrapper.querySelector(
-                ".stage-status"
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Save Progress Response:",
+            data
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                data.message ||
+                "Unable to save progress"
             );
-
-
-        if (checkbox.checked) {
-
-            wrapper.classList.add(
-                "completed"
-            );
-
-            status.textContent =
-                "Completed";
-
-        } else {
-
-            wrapper.classList.remove(
-                "completed"
-            );
-
-            status.textContent =
-                "Pending";
-
         }
+
+
+        showMessage(
+
+            checkbox.checked
+
+                ? "✓ Stage completed and progress saved."
+
+                : "✓ Stage marked as pending and progress updated.",
+
+            "success"
+
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Progress Save Error:",
+            error
+        );
+
+
+        /* =================================================
+           REVERT CHECKBOX
+        ================================================= */
+
+        checkbox.checked =
+            !checkbox.checked;
+
+
+        updateStageUI(
+            wrapper,
+            checkbox.checked
+        );
 
 
         updateProgress();
 
+
+        showMessage(
+            "Unable to save progress: " +
+            error.message,
+            "error"
+        );
     }
+}
 
 
-    /* ==========================================
-       UPDATE PROGRESS
-    ========================================== */
+/* =========================================================
+   UPDATE STAGE UI
+========================================================= */
 
-    function updateProgress() {
+function updateStageUI(
+    wrapper,
+    completed
+) {
 
-        const stages =
-            document.querySelectorAll(
-                ".stage"
-            );
-
-
-        const total =
-            stages.length;
-
-
-        let completed = 0;
-
-
-        stages.forEach(
-            stage => {
-
-                const checkbox =
-                    stage.querySelector(
-                        ".complete-checkbox"
-                    );
-
-                if (
-                    checkbox &&
-                    checkbox.checked
-                ) {
-
-                    completed++;
-
-                }
-
-            }
+    const status =
+        wrapper.querySelector(
+            ".stage-status"
         );
 
 
-        const percentage =
-            total === 0
-                ? 0
-                : Math.round(
-                    (completed / total) * 100
-                );
+    if (completed) {
+
+        wrapper.classList.add(
+            "completed"
+        );
 
 
-        document.getElementById(
-            "completedStages"
-        ).textContent =
-            completed;
-
-
-        document.getElementById(
-            "progressPercentage"
-        ).textContent =
-            `${percentage}%`;
-
-
-        document.getElementById(
-            "overallProgress"
-        ).style.width =
-            `${percentage}%`;
-
-
-        const status =
-            document.getElementById(
-                "roadmapStatus"
-            );
-
-
-        if (percentage === 0) {
-
-            status.textContent =
-                "Not Started";
-
-        } else if (percentage < 100) {
-
-            status.textContent =
-                "In Progress";
-
-        } else {
+        if (status) {
 
             status.textContent =
                 "Completed";
-
         }
 
-    }
+    } else {
 
-
-    /* ==========================================
-       ESCAPE HTML
-    ========================================== */
-
-    function escapeHTML(
-        value
-    ) {
-
-        return String(value)
-            .replace(
-                /[&<>"']/g,
-                function(char) {
-
-                    const entities = {
-
-                        "&": "&amp;",
-                        "<": "&lt;",
-                        ">": "&gt;",
-                        '"': "&quot;",
-                        "'": "&#039;"
-
-                    };
-
-                    return entities[char];
-
-                }
-            );
-
-    }
-
-
-    /* ==========================================
-       LOGOUT
-    ========================================== */
-
-    function logout() {
-
-        localStorage.removeItem(
-            "user"
+        wrapper.classList.remove(
+            "completed"
         );
 
-        window.location.href =
-            "/login";
+
+        if (status) {
+
+            status.textContent =
+                "Pending";
+        }
+    }
+}
+
+
+/* =========================================================
+   UPDATE PROGRESS
+========================================================= */
+
+function updateProgress() {
+
+    const stages =
+        document.querySelectorAll(
+            ".stage"
+        );
+
+
+    const total =
+        stages.length;
+
+
+    let completed =
+        0;
+
+
+    stages.forEach(
+        stage => {
+
+            const checkbox =
+                stage.querySelector(
+                    ".complete-checkbox"
+                );
+
+
+            if (
+                checkbox &&
+                checkbox.checked
+            ) {
+
+                completed++;
+            }
+
+        }
+    );
+
+
+    const percentage =
+        total === 0
+
+            ? 0
+
+            : Math.round(
+                (
+                    completed /
+                    total
+                ) * 100
+            );
+
+
+    /* =====================================================
+       UPDATE TOTAL
+    ===================================================== */
+
+    document.getElementById(
+        "totalStages"
+    ).textContent =
+        total;
+
+
+    /* =====================================================
+       UPDATE COMPLETED
+    ===================================================== */
+
+    document.getElementById(
+        "completedStages"
+    ).textContent =
+        completed;
+
+
+    /* =====================================================
+       UPDATE PERCENTAGE
+    ===================================================== */
+
+    document.getElementById(
+        "progressPercentage"
+    ).textContent =
+        `${percentage}%`;
+
+
+    /* =====================================================
+       UPDATE PROGRESS BAR
+    ===================================================== */
+
+    document.getElementById(
+        "overallProgress"
+    ).style.width =
+        `${percentage}%`;
+
+
+    /* =====================================================
+       UPDATE STATUS
+    ===================================================== */
+
+    const status =
+        document.getElementById(
+            "roadmapStatus"
+        );
+
+
+    if (
+        percentage === 0
+    ) {
+
+        status.textContent =
+            "Not Started";
+
+    } else if (
+        percentage < 100
+    ) {
+
+        status.textContent =
+            "In Progress";
+
+    } else {
+
+        status.textContent =
+            "Completed";
+    }
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /[&<>"']/g,
+            function(char) {
+
+                const entities = {
+
+                    "&":
+                        "&amp;",
+
+                    "<":
+                        "&lt;",
+
+                    ">":
+                        "&gt;",
+
+                    '"':
+                        "&quot;",
+
+                    "'":
+                        "&#039;"
+
+                };
+
+
+                return entities[
+                    char
+                ];
+
+            }
+        );
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout() {
+
+    localStorage.removeItem(
+        "user"
+    );
+
+
+    window.location.href =
+        "/login";
+}
+
+
+/* =========================================================
+   INITIAL PAGE LOAD
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function() {
+
+        console.log(
+            "================================"
+        );
+
+        console.log(
+            "ROADMAP PAGE INITIALIZED"
+        );
+
+        console.log(
+            "Student ID:",
+            currentStudentId
+        );
+
+        console.log(
+            "================================"
+        );
+
+
+        await loadCareers();
 
     }
-
-
-    /* ==========================================
-       INITIAL LOAD
-    ========================================== */
-
-    loadRoadmap();
+);
     </script>
+
 
 </body>
 

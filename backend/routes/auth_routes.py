@@ -1,10 +1,15 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from backend.database import get_db_connection
 
+
 auth_bp = Blueprint("auth", __name__)
 
+
+# ============================================================
+# REGISTER
+# ============================================================
 
 @auth_bp.route("/api/register", methods=["POST"])
 def register():
@@ -25,6 +30,7 @@ def register():
     cursor = connection.cursor()
 
     try:
+
         # Check existing email
         cursor.execute(
             "SELECT id FROM users WHERE email = %s",
@@ -42,14 +48,19 @@ def register():
         # Hash password
         password_hash = generate_password_hash(password)
 
-        # Insert user
+        # Insert new user
         cursor.execute(
             """
             INSERT INTO users
             (full_name, email, password_hash, role)
             VALUES (%s, %s, %s, %s)
             """,
-            (full_name, email, password_hash, "student")
+            (
+                full_name,
+                email,
+                password_hash,
+                "student"
+            )
         )
 
         connection.commit()
@@ -60,6 +71,7 @@ def register():
         }), 201
 
     except Exception as e:
+
         connection.rollback()
 
         return jsonify({
@@ -69,9 +81,14 @@ def register():
         }), 500
 
     finally:
+
         cursor.close()
         connection.close()
 
+
+# ============================================================
+# LOGIN
+# ============================================================
 
 @auth_bp.route("/api/login", methods=["POST"])
 def login():
@@ -81,6 +98,7 @@ def login():
     email = data.get("email")
     password = data.get("password")
 
+    # Validate fields
     if not email or not password:
         return jsonify({
             "success": False,
@@ -91,6 +109,8 @@ def login():
     cursor = connection.cursor(dictionary=True)
 
     try:
+
+        # Find user
         cursor.execute(
             """
             SELECT id, full_name, email, password_hash, role
@@ -102,17 +122,35 @@ def login():
 
         user = cursor.fetchone()
 
+        # User not found
         if not user:
             return jsonify({
                 "success": False,
                 "message": "Invalid email or password"
             }), 401
 
-        if not check_password_hash(user["password_hash"], password):
+        # Check password
+        if not check_password_hash(
+            user["password_hash"],
+            password
+        ):
             return jsonify({
                 "success": False,
                 "message": "Invalid email or password"
             }), 401
+
+        # ====================================================
+        # CREATE LOGIN SESSION
+        # ====================================================
+
+        session["user_id"] = user["id"]
+        session["full_name"] = user["full_name"]
+        session["email"] = user["email"]
+        session["role"] = user["role"]
+
+        # ====================================================
+        # LOGIN SUCCESS
+        # ====================================================
 
         return jsonify({
             "success": True,
@@ -134,5 +172,6 @@ def login():
         }), 500
 
     finally:
+
         cursor.close()
         connection.close()

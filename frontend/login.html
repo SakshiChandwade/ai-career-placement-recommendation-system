@@ -135,80 +135,63 @@
 
     </div>
 
+
     <script>
         document.getElementById("loginForm").addEventListener(
             "submit",
             async function(event) {
-
                 event.preventDefault();
 
-                const email =
-                    document.getElementById("email").value;
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value;
+                const message = document.getElementById("message");
+                const button = document.querySelector(
+                    '#loginForm button[type="submit"]'
+                );
 
-                const password =
-                    document.getElementById("password").value;
-
-                const message =
-                    document.getElementById("message");
+                button.disabled = true;
+                button.textContent = "Logging in...";
+                message.style.color = "#333";
+                message.textContent = "Please wait...";
 
                 try {
-
-                    const response = await fetch(
-                        "http://127.0.0.1:5000/api/login", {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-
-                            body: JSON.stringify({
-                                email: email,
-                                password: password
-                            })
-                        }
-                    );
+                    const response = await fetch("/api/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            email,
+                            password
+                        })
+                    });
 
                     const data = await response.json();
 
-                    if (data.success) {
-
+                    if (response.ok && data.success) {
+                        localStorage.setItem("user", JSON.stringify(data.user));
                         message.style.color = "green";
-                        message.textContent = data.message;
+                        message.textContent = "Login successful! Opening dashboard...";
 
-                        /*
-                         * Save logged-in student information
-                         * for the dashboard.
-                         */
-                        localStorage.setItem(
-                            "user",
-                            JSON.stringify(data.user)
-                        );
-
-                        setTimeout(() => {
-                            window.location.href =
-                                "dashboard.html";
-                        }, 1000);
-
-                    } else {
-
-                        message.style.color = "red";
-                        message.textContent = data.message;
-
+                        window.location.replace("/dashboard");
+                        return;
                     }
 
+                    message.style.color = "red";
+                    message.textContent = data.message || "Login failed.";
                 } catch (error) {
-
+                    console.error("Login error:", error);
                     message.style.color = "red";
                     message.textContent =
-                        "Unable to connect to the server.";
-
-                    console.error(error);
+                        "Unable to connect. Check whether Flask server is running.";
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Login";
                 }
-
             }
         );
     </script>
-
 </body>
 
 </html>
