@@ -11,17 +11,17 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif
+            font-family: Arial, sans-serif;
         }
         
         body {
             background: #f5f7fb;
-            color: #172033
+            color: #172033;
         }
         
         .app {
             display: flex;
-            min-height: 100vh
+            min-height: 100vh;
         }
         /* SIDEBAR */
         
@@ -33,25 +33,26 @@
             position: fixed;
             top: 0;
             bottom: 0;
-            left: 0
+            left: 0;
+            overflow-y: auto;
         }
         
         .logo {
             font-size: 19px;
             font-weight: 700;
             padding: 8px 12px 25px;
-            line-height: 1.4
+            line-height: 1.4;
         }
         
         .logo span {
-            color: #60a5fa
+            color: #60a5fa;
         }
         
         .nav-title {
             font-size: 11px;
             color: #9ca3af;
             margin: 15px 12px 8px;
-            text-transform: uppercase
+            text-transform: uppercase;
         }
         
         .nav a {
@@ -63,55 +64,56 @@
             padding: 11px 13px;
             border-radius: 9px;
             margin: 4px 0;
-            font-size: 14px
+            font-size: 14px;
         }
         
         .nav a:hover,
         .nav a.active {
             background: #2563eb;
-            color: #fff
+            color: #fff;
         }
         
         .nav-icon {
             width: 20px;
-            text-align: center
+            text-align: center;
         }
         /* MAIN */
         
         .main {
             margin-left: 245px;
-            width: calc(100% - 245px)
+            width: calc(100% - 245px);
+            min-width: 0;
         }
         
         .topbar {
-            height: 70px;
+            min-height: 70px;
             background: #fff;
             border-bottom: 1px solid #e5e7eb;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px
+            padding: 12px 30px;
+            gap: 15px;
         }
         
         .topbar h2 {
-            font-size: 20px
+            font-size: 20px;
         }
         
         .top-right {
             display: flex;
             align-items: center;
-            gap: 20px
+            gap: 20px;
         }
         
         .bell {
             font-size: 20px;
-            cursor: pointer
         }
         
         .user-mini {
             display: flex;
             align-items: center;
-            gap: 10px
+            gap: 10px;
         }
         
         .avatar {
@@ -123,12 +125,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold
+            font-weight: bold;
         }
         /* CONTENT */
         
         .content {
-            padding: 28px
+            padding: 28px;
         }
         
         .welcome {
@@ -139,33 +141,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px
+            gap: 15px;
+            margin-bottom: 25px;
         }
         
         .welcome h1 {
             font-size: 25px;
-            margin-bottom: 8px
+            margin-bottom: 8px;
         }
         
         .welcome p {
             color: #dbeafe;
-            font-size: 14px
+            font-size: 14px;
+            line-height: 1.5;
         }
         
         .welcome-icon {
             font-size: 65px;
-            opacity: .2
+            opacity: .2;
         }
-        /* CARDS */
+        /* GRIDS AND CARDS */
         
         .grid {
             display: grid;
-            gap: 18px
+            gap: 18px;
         }
         
         .stats {
-            grid-template-columns: repeat(4, 1fr);
-            margin-bottom: 25px
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 25px;
         }
         
         .card {
@@ -173,58 +177,70 @@
             border: 1px solid #e5e7eb;
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, .04)
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+            min-width: 0;
         }
         
         .stat {
             display: flex;
             justify-content: space-between;
-            align-items: center
+            align-items: center;
+            gap: 10px;
         }
         
         .stat h3 {
             font-size: 26px;
-            margin: 7px 0
+            margin: 7px 0;
+            overflow-wrap: anywhere;
         }
         
         .stat p {
             font-size: 13px;
-            color: #6b7280
+            color: #6b7280;
+            line-height: 1.5;
         }
         
         .stat-icon {
             width: 45px;
             height: 45px;
+            flex-shrink: 0;
             border-radius: 12px;
             background: #eff6ff;
             color: #2563eb;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px
+            font-size: 21px;
         }
-        /* SECTION GRID */
+        /* SECTIONS */
         
         .two {
             grid-template-columns: 1.25fr .75fr;
-            margin-bottom: 25px
+            margin-bottom: 25px;
         }
         
         .section-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px
+            gap: 12px;
+            margin-bottom: 18px;
         }
         
         .section-title h2 {
-            font-size: 17px
+            font-size: 17px;
+            line-height: 1.5;
         }
         
         .view {
             font-size: 12px;
             color: #2563eb;
-            text-decoration: none
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .view:hover {
+            text-decoration: underline;
         }
         /* CAREER */
         
@@ -232,28 +248,36 @@
             border: 1px solid #e5e7eb;
             border-radius: 11px;
             padding: 15px;
-            margin-bottom: 12px
+            margin-bottom: 12px;
+        }
+        
+        .career:last-child {
+            margin-bottom: 0;
         }
         
         .career-top {
             display: flex;
-            justify-content: space-between
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
         }
         
         .career h3 {
             font-size: 15px;
-            margin-bottom: 5px
+            margin-bottom: 5px;
         }
         
         .career p {
             font-size: 12px;
-            color: #6b7280
+            color: #6b7280;
+            line-height: 1.5;
         }
         
         .match {
             font-weight: bold;
             color: #2563eb;
-            font-size: 14px
+            font-size: 14px;
+            white-space: nowrap;
         }
         
         .badge {
@@ -263,122 +287,143 @@
             border-radius: 20px;
             background: #dcfce7;
             color: #15803d;
-            font-size: 11px
+            font-size: 11px;
         }
-        /* PROGRESS */
+        /* ROADMAP */
         
         .progress-item {
-            margin-bottom: 20px
+            margin-bottom: 20px;
         }
         
         .progress-head {
             display: flex;
             justify-content: space-between;
+            gap: 10px;
             font-size: 13px;
-            margin-bottom: 8px
+            margin-bottom: 8px;
         }
         
         .bar {
             height: 8px;
             background: #e5e7eb;
             border-radius: 10px;
-            overflow: hidden
+            overflow: hidden;
         }
         
         .fill {
             height: 100%;
             background: #2563eb;
-            border-radius: 10px
+            border-radius: 10px;
         }
         /* QUICK ACTIONS */
         
         .actions {
-            grid-template-columns: repeat(4, 1fr);
-            margin-bottom: 25px
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 25px;
         }
         
         .action {
+            display: block;
             text-decoration: none;
             color: #172033;
             text-align: center;
             padding: 20px 10px;
             border: 1px solid #e5e7eb;
             border-radius: 12px;
-            background: #fff
+            background: #fff;
         }
         
         .action:hover {
             border-color: #2563eb;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, .1)
+            box-shadow: 0 4px 15px rgba(37, 99, 235, .1);
         }
         
         .action-icon {
             font-size: 27px;
-            margin-bottom: 9px
+            margin-bottom: 9px;
         }
         
         .action h4 {
-            font-size: 13px
+            font-size: 13px;
         }
         
         .action p {
             font-size: 11px;
             color: #6b7280;
-            margin-top: 4px
+            margin-top: 4px;
+            line-height: 1.5;
         }
         /* OPPORTUNITIES */
         
         .opportunity {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 12px;
             padding: 15px 0;
-            border-bottom: 1px solid #eee
+            border-bottom: 1px solid #eee;
         }
         
         .opportunity:last-child {
-            border-bottom: 0
+            border-bottom: 0;
         }
         
         .company-icon {
             width: 42px;
             height: 42px;
+            flex-shrink: 0;
             border-radius: 9px;
             background: #eff6ff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            color: #2563eb
+            color: #2563eb;
         }
         
         .opp-info {
             flex: 1;
-            margin-left: 12px
+            min-width: 0;
         }
         
         .opp-info h4 {
             font-size: 14px;
-            margin-bottom: 4px
+            margin-bottom: 4px;
+            overflow-wrap: anywhere;
         }
         
         .opp-info p {
             font-size: 11px;
-            color: #6b7280
+            color: #6b7280;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
         
         .apply {
+            flex-shrink: 0;
             border: 0;
             background: #2563eb;
             color: #fff;
             padding: 8px 12px;
             border-radius: 7px;
             font-size: 11px;
-            cursor: pointer
+            cursor: pointer;
         }
         
         .apply:hover {
-            background: #1d4ed8
+            background: #1d4ed8;
+        }
+        
+        .empty-state,
+        .loading-state,
+        .error-state {
+            font-size: 13px;
+            color: #6b7280;
+            padding: 12px 0;
+            line-height: 1.6;
+        }
+        
+        .error-state {
+            color: #b91c1c;
         }
         /* FOOTER */
         
@@ -386,70 +431,90 @@
             text-align: center;
             color: #9ca3af;
             font-size: 11px;
-            padding: 20px
+            padding: 20px;
         }
         /* RESPONSIVE */
         
-        @media(max-width:1000px) {
+        @media (max-width: 1100px) {
             .stats,
             .actions {
-                grid-template-columns: repeat(2, 1fr)
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
             .two {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
             }
         }
         
-        @media(max-width:700px) {
+        @media (max-width: 700px) {
             .sidebar {
                 width: 65px;
-                padding: 15px 8px
+                padding: 15px 8px;
             }
             .logo {
                 font-size: 0;
-                text-align: center
+                text-align: center;
+                padding-left: 0;
+                padding-right: 0;
             }
             .logo:after {
                 content: "AI";
                 font-size: 20px;
-                color: #60a5fa
+                color: #60a5fa;
             }
             .nav-title,
-            .nav a span {
-                display: none
+            .nav a span:not(.nav-icon) {
+                display: none;
             }
             .nav a {
-                justify-content: center
+                justify-content: center;
+                padding: 11px 5px;
             }
             .main {
                 margin-left: 65px;
-                width: calc(100% - 65px)
+                width: calc(100% - 65px);
             }
             .topbar {
-                padding: 0 15px
+                padding: 12px 15px;
             }
             .topbar h2 {
-                font-size: 16px
+                font-size: 16px;
+            }
+            .top-right {
+                gap: 10px;
             }
             .content {
-                padding: 15px
+                padding: 15px;
             }
-            .stats,
-            .actions {
-                grid-template-columns: 1fr 1fr
+            .welcome {
+                padding: 20px;
+            }
+            .welcome h1 {
+                font-size: 20px;
             }
             .welcome-icon {
-                display: none
+                display: none;
+            }
+            .section-title {
+                align-items: flex-start;
             }
         }
         
-        @media(max-width:480px) {
+        @media (max-width: 480px) {
             .stats,
             .actions {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
             }
-            .welcome h1 {
-                font-size: 20px
+            .stat h3 {
+                font-size: 23px;
+            }
+            .opportunity {
+                flex-wrap: wrap;
+            }
+            .opp-info {
+                flex-basis: calc(100% - 60px);
+            }
+            .apply {
+                margin-left: 54px;
             }
         }
     </style>
@@ -462,53 +527,61 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="logo">
-                Academia–Industry<br><span>Collaboration Portal</span>
+                Academia–Industry<br>
+                <span>Collaboration Portal</span>
             </div>
 
             <div class="nav-title">Main</div>
-            <nav class="nav">
 
+            <nav class="nav">
                 <a href="/dashboard" class="active">
-                    <span class="nav-icon">🏠</span><span>Dashboard</span>
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
                 </a>
 
                 <a href="/profile">
-                    <span class="nav-icon">👤</span><span>My Profile</span>
+                    <span class="nav-icon">👤</span>
+                    <span>My Profile</span>
                 </a>
 
-                <a href="/skill-gap">
-                    <span class="nav-icon">🧠</span><span>Skill Mapping</span>
+                <a href="/skill-mapping">
+                    <span class="nav-icon">🧠</span>
+                    <span>Skill Mapping</span>
                 </a>
 
-                <a href="/career">
-                    <span class="nav-icon">🎯</span><span>Career Recommendation</span>
+                <a href="/career-ai">
+                    <span class="nav-icon">🎯</span>
+                    <span>Career Recommendation</span>
                 </a>
 
                 <a href="/resume">
-                    <span class="nav-icon">📄</span><span>Resume Analyzer</span>
+                    <span class="nav-icon">📄</span>
+                    <span>Resume Analyzer</span>
                 </a>
 
                 <a href="/jobs">
-                    <span class="nav-icon">💼</span><span>Jobs & Internships</span>
+                    <span class="nav-icon">💼</span>
+                    <span>Jobs & Internships</span>
                 </a>
 
                 <a href="/my-jobs">
-                    <span class="nav-icon">📋</span><span>My Applications</span>
+                    <span class="nav-icon">📋</span>
+                    <span>My Applications</span>
                 </a>
 
                 <a href="/roadmap">
-                    <span class="nav-icon">🗺️</span><span>Learning Roadmap</span>
+                    <span class="nav-icon">🗺️</span>
+                    <span>Learning Roadmap</span>
                 </a>
 
                 <div class="nav-title">Account</div>
 
-                <a href="#" onclick="logout()">
-                    <span class="nav-icon">🚪</span><span>Logout</span>
+                <a href="#" id="logoutLink">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
                 </a>
-
             </nav>
         </aside>
-
 
         <!-- MAIN -->
         <main class="main">
@@ -518,7 +591,7 @@
                 <h2>Student Dashboard</h2>
 
                 <div class="top-right">
-                    <span class="bell">🔔</span>
+                    <span class="bell" aria-hidden="true">🔔</span>
 
                     <div class="user-mini">
                         <div class="avatar" id="avatar">S</div>
@@ -530,21 +603,23 @@
                 </div>
             </header>
 
-
             <div class="content">
 
                 <!-- WELCOME -->
                 <section class="welcome">
                     <div>
-                        <h1>Welcome back, <span id="welcomeName">Student</span> 👋</h1>
+                        <h1>
+                            Welcome back,
+                            <span id="welcomeName">Student</span> 👋
+                        </h1>
+
                         <p>
                             Track your skills, discover opportunities and build your career with AI-powered recommendations.
                         </p>
                     </div>
 
-                    <div class="welcome-icon">🎓</div>
+                    <div class="welcome-icon" aria-hidden="true">🎓</div>
                 </section>
-
 
                 <!-- STATS -->
                 <section class="grid stats">
@@ -552,8 +627,8 @@
                     <div class="card stat">
                         <div>
                             <p>Skills Mapped</p>
-                            <h3>12</h3>
-                            <p>Technical & soft skills</p>
+                            <h3 id="skillsCount">—</h3>
+                            <p>Skills in your profile</p>
                         </div>
                         <div class="stat-icon">🧠</div>
                     </div>
@@ -561,17 +636,17 @@
                     <div class="card stat">
                         <div>
                             <p>Career Matches</p>
-                            <h3>4</h3>
-                            <p>AI recommended roles</p>
+                            <h3 id="careerCount">—</h3>
+                            <p>Recommended career roles</p>
                         </div>
                         <div class="stat-icon">🎯</div>
                     </div>
 
                     <div class="card stat">
                         <div>
-                            <p>Opportunities</p>
-                            <h3>8</h3>
-                            <p>Jobs & internships</p>
+                            <p>Recent Opportunities</p>
+                            <h3 id="jobsCount">—</h3>
+                            <p>Latest listings displayed</p>
                         </div>
                         <div class="stat-icon">💼</div>
                     </div>
@@ -579,108 +654,49 @@
                     <div class="card stat">
                         <div>
                             <p>Placement Readiness</p>
-                            <h3>68%</h3>
-                            <p>Based on your profile</p>
+                            <h3 id="readinessCount">Not calculated</h3>
+                            <p>Readiness score not yet available</p>
                         </div>
                         <div class="stat-icon">📈</div>
                     </div>
 
                 </section>
 
-
                 <!-- CAREER + ROADMAP -->
                 <section class="grid two">
 
-                    <!-- CAREER RECOMMENDATION -->
+                    <!-- CAREER RECOMMENDATIONS -->
                     <div class="card">
-
                         <div class="section-title">
                             <h2>🎯 AI Career Recommendations</h2>
-                            <a href="/career" class="view">View All →</a>
+                            <a href="/career-ai" class="view">View All →</a>
                         </div>
 
-                        <div class="career">
-                            <div class="career-top">
-                                <div>
-                                    <h3>Data Scientist</h3>
-                                    <p>Python • SQL • Machine Learning</p>
-                                </div>
-                                <div class="match">92%</div>
-                            </div>
-                            <span class="badge">Excellent Match</span>
+                        <div id="careerList" aria-live="polite">
+                            <p class="loading-state">
+                                Loading career recommendations...
+                            </p>
                         </div>
-
-                        <div class="career">
-                            <div class="career-top">
-                                <div>
-                                    <h3>Machine Learning Engineer</h3>
-                                    <p>Python • ML • Scikit-learn</p>
-                                </div>
-                                <div class="match">86%</div>
-                            </div>
-                            <span class="badge">Strong Match</span>
-                        </div>
-
-                        <div class="career">
-                            <div class="career-top">
-                                <div>
-                                    <h3>Data Analyst</h3>
-                                    <p>SQL • Excel • Power BI</p>
-                                </div>
-                                <div class="match">81%</div>
-                            </div>
-                            <span class="badge">Good Match</span>
-                        </div>
-
                     </div>
-
 
                     <!-- LEARNING ROADMAP -->
                     <div class="card">
-
                         <div class="section-title">
                             <h2>🗺️ Learning Roadmap</h2>
                             <a href="/roadmap" class="view">Open Roadmap →</a>
                         </div>
 
-                        <div class="progress-item">
-                            <div class="progress-head">
-                                <span>Python & Data Analysis</span>
-                                <b>80%</b>
-                            </div>
-                            <div class="bar">
-                                <div class="fill" style="width:80%"></div>
-                            </div>
+                        <div id="roadmapProgress">
+                            <p class="empty-state">
+                                Roadmap progress will appear when progress tracking is connected.
+                            </p>
                         </div>
-
-                        <div class="progress-item">
-                            <div class="progress-head">
-                                <span>Machine Learning</span>
-                                <b>60%</b>
-                            </div>
-                            <div class="bar">
-                                <div class="fill" style="width:60%"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress-item">
-                            <div class="progress-head">
-                                <span>Projects</span>
-                                <b>40%</b>
-                            </div>
-                            <div class="bar">
-                                <div class="fill" style="width:40%"></div>
-                            </div>
-                        </div>
-
                     </div>
 
                 </section>
 
-
                 <!-- QUICK ACTIONS -->
                 <section>
-
                     <div class="section-title">
                         <h2>⚡ Quick Actions</h2>
                     </div>
@@ -693,7 +709,7 @@
                             <p>Add academic & career details</p>
                         </a>
 
-                        <a class="action" href="/skill-gap">
+                        <a class="action" href="/skill-mapping">
                             <div class="action-icon">🧠</div>
                             <h4>Check Skill Gap</h4>
                             <p>Find missing industry skills</p>
@@ -702,7 +718,7 @@
                         <a class="action" href="/resume">
                             <div class="action-icon">📄</div>
                             <h4>Analyze Resume</h4>
-                            <p>Get AI resume insights</p>
+                            <p>Get resume insights</p>
                         </a>
 
                         <a class="action" href="/jobs">
@@ -712,62 +728,19 @@
                         </a>
 
                     </div>
-
                 </section>
-
 
                 <!-- OPPORTUNITIES -->
                 <section class="card">
-
                     <div class="section-title">
                         <h2>💼 Recommended Opportunities</h2>
                         <a href="/jobs" class="view">View All →</a>
                     </div>
 
-
-                    <div class="opportunity">
-
-                        <div class="company-icon">DA</div>
-
-                        <div class="opp-info">
-                            <h4>Data Analyst Intern</h4>
-                            <p>Analytics Company • Remote • Internship</p>
-                        </div>
-
-                        <button class="apply" onclick="openJobs()">View</button>
-
+                    <div id="opportunityList" aria-live="polite">
+                        <p class="loading-state">Loading opportunities...</p>
                     </div>
-
-
-                    <div class="opportunity">
-
-                        <div class="company-icon">ML</div>
-
-                        <div class="opp-info">
-                            <h4>Machine Learning Intern</h4>
-                            <p>Technology Company • Hybrid • Internship</p>
-                        </div>
-
-                        <button class="apply" onclick="openJobs()">View</button>
-
-                    </div>
-
-
-                    <div class="opportunity">
-
-                        <div class="company-icon">DS</div>
-
-                        <div class="opp-info">
-                            <h4>Junior Data Scientist</h4>
-                            <p>AI Company • Pune • Full Time</p>
-                        </div>
-
-                        <button class="apply" onclick="openJobs()">View</button>
-
-                    </div>
-
                 </section>
-
 
                 <div class="footer">
                     AI-Powered Academia–Industry Collaboration Portal © 2026
@@ -775,48 +748,221 @@
 
             </div>
         </main>
-
     </div>
 
-
     <script>
-        /* GET LOGGED-IN USER */
-        const user = JSON.parse(localStorage.getItem("user") || "null");
+        "use strict";
 
-        if (user) {
+        const storedUser = JSON.parse(localStorage.getItem("user") || "null");
 
-            const name = user.full_name || "Student";
+        function showName(name) {
+            const safeName = name || "Student";
 
-            document.getElementById("welcomeName").textContent = name;
-            document.getElementById("miniName").textContent = name;
-
+            document.getElementById("welcomeName").textContent = safeName;
+            document.getElementById("miniName").textContent = safeName;
             document.getElementById("avatar").textContent =
-                name.charAt(0).toUpperCase();
-
+                safeName.trim().charAt(0).toUpperCase() || "S";
         }
 
-
-        /* LOGOUT */
-
         function logout() {
+            localStorage.removeItem("user");
             window.location.href = "/logout";
         }
 
+        document.getElementById("logoutLink").addEventListener("click", function(event) {
+            event.preventDefault();
+            logout();
+        });
 
-        /* JOBS */
-        function openJobs() {
+        function renderCareers(careers) {
+            const container = document.getElementById("careerList");
+            container.replaceChildren();
 
-            window.location.href = "/jobs";
+            if (!Array.isArray(careers) || careers.length === 0) {
+                const message = document.createElement("p");
+                message.className = "empty-state";
+                message.textContent =
+                    "No career recommendations available yet. Map your skills first.";
+                container.appendChild(message);
+                return;
+            }
+
+            careers.forEach(career => {
+                const card = document.createElement("div");
+                card.className = "career";
+
+                const top = document.createElement("div");
+                top.className = "career-top";
+
+                const info = document.createElement("div");
+
+                const title = document.createElement("h3");
+                title.textContent = career.career || "Career role";
+
+                const skills = document.createElement("p");
+                const matchedSkills = career.matched_skills;
+
+                skills.textContent = Array.isArray(matchedSkills) &&
+                    matchedSkills.length ?
+                    matchedSkills.join(" • ") :
+                    "Explore the skills required for this role";
+
+                info.append(title, skills);
+
+                const score = document.createElement("div");
+                score.className = "match";
+
+                const numericScore = Number(career.match_score);
+
+                score.textContent = career.match_score !== null &&
+                    career.match_score !== "" &&
+                    Number.isFinite(numericScore) ?
+                    `${numericScore}%` :
+                    "N/A";
+
+                top.append(info, score);
+
+                const badge = document.createElement("span");
+                badge.className = "badge";
+                badge.textContent = "Skill match";
+
+                card.append(top, badge);
+                container.appendChild(card);
+            });
         }
 
+        function renderJobs(jobs) {
+            const container = document.getElementById("opportunityList");
+            container.replaceChildren();
 
-        /* PROTECT DASHBOARD */
-        if (!user) {
+            if (!Array.isArray(jobs) || jobs.length === 0) {
+                const message = document.createElement("p");
+                message.className = "empty-state";
+                message.textContent =
+                    "No opportunities are available right now.";
+                container.appendChild(message);
+                return;
+            }
 
-            // Uncomment this after testing login:
-            // window.location.href = "/login";
+            jobs.forEach(job => {
+                const row = document.createElement("div");
+                row.className = "opportunity";
 
+                const companyIcon = document.createElement("div");
+                companyIcon.className = "company-icon";
+
+                const iconSource = job.company_name || job.job_title || "J";
+                companyIcon.textContent =
+                    iconSource.trim().charAt(0).toUpperCase();
+
+                const info = document.createElement("div");
+                info.className = "opp-info";
+
+                const title = document.createElement("h4");
+                title.textContent = job.job_title || "Opportunity";
+
+                const details = document.createElement("p");
+                details.textContent = [
+                    job.company_name,
+                    job.location,
+                    job.job_type
+                ].filter(Boolean).join(" • ") || "Job details unavailable";
+
+                info.append(title, details);
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "apply";
+                button.textContent = "View";
+
+                button.addEventListener("click", function() {
+                    const applicationUrl = job.application_url;
+
+                    if (!applicationUrl) {
+                        alert("No application link is available for this job.");
+                        return;
+                    }
+
+                    try {
+                        const parsedUrl = new URL(applicationUrl, window.location.origin);
+
+                        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+                            alert("This application link is not valid.");
+                            return;
+                        }
+
+                        window.open(
+                            parsedUrl.href,
+                            "_blank",
+                            "noopener,noreferrer"
+                        );
+                    } catch {
+                        alert("This application link is not valid.");
+                    }
+                });
+
+                row.append(companyIcon, info, button);
+                container.appendChild(row);
+            });
         }
+
+        async function loadDashboard() {
+            try {
+                const response = await fetch("/api/dashboard", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.status === 401) {
+                    localStorage.removeItem("user");
+                    window.location.replace("/login");
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to load dashboard data."
+                    );
+                }
+
+                const student = data.student || {};
+                const stats = data.stats || {};
+
+                showName(
+                    student.full_name ||
+                    storedUser ? .full_name ||
+                    "Student"
+                );
+
+                document.getElementById("skillsCount").textContent =
+                    stats.skills_mapped ? ? 0;
+
+                document.getElementById("careerCount").textContent =
+                    stats.career_matches ? ? 0;
+
+                document.getElementById("jobsCount").textContent =
+                    Array.isArray(data.jobs) ? data.jobs.length : 0;
+
+                renderCareers(data.career_recommendations || []);
+                renderJobs(data.jobs || []);
+
+            } catch (error) {
+                console.error("Dashboard loading error:", error);
+
+                document.getElementById("careerList").innerHTML =
+                    '<p class="error-state">Career recommendations could not be loaded. Please refresh the page.</p>';
+
+                document.getElementById("opportunityList").innerHTML =
+                    '<p class="error-state">Opportunities could not be loaded. Please refresh the page.</p>';
+            }
+        }
+
+        loadDashboard();
     </script>
 
 </body>

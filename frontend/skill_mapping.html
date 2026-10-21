@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Mapping | Academia-Industry Portal</title>
+
+    <style>
+         :root {
+            --primary: #2457d6;
+            --primary-dark: #173fa8;
+            --background: #f4f7fc;
+            --text: #1d2939;
+            --muted: #667085;
+            --border: #e4e9f2;
+            --green: #138a52;
+            --red: #c43232;
+            --card: #ffffff;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+        
+        header {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .brand {
+            color: var(--primary);
+            font-size: 19px;
+            font-weight: 700;
+        }
+        
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #475467;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px 40px;
+        }
+        
+        .page-heading {
+            margin-bottom: 25px;
+        }
+        
+        .page-heading h1 {
+            margin: 0 0 10px;
+            font-size: clamp(25px, 4vw, 34px);
+        }
+        
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 18px rgba(20, 40, 80, 0.04);
+        }
+        
+        .card h2 {
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            align-items: end;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cfd7e6;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 15px;
+            color: var(--text);
+        }
+        
+        button {
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #fff;
+            padding: 13px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            min-height: 44px;
+        }
+        
+        button:hover {
+            background: var(--primary-dark);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .message {
+            display: none;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        
+        .message.error {
+            display: block;
+            color: #a32121;
+            background: #fff0f0;
+            border: 1px solid #f5c5c5;
+        }
+        
+        .message.info {
+            display: block;
+            color: #1745a3;
+            background: #edf3ff;
+            border: 1px solid #ccdcff;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .score-layout {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .score-circle {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: #edf3ff;
+            border: 9px solid #d6e2ff;
+            color: var(--primary);
+        }
+        
+        .score-circle strong {
+            font-size: 29px;
+        }
+        
+        .score-circle span {
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        
+        .progress-track {
+            height: 13px;
+            border-radius: 20px;
+            background: #e9edf5;
+            overflow: hidden;
+            margin: 14px 0;
+        }
+        
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+        
+        .muted {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 23px;
+        }
+        
+        .stat {
+            background: #f8faff;
+            border: 1px solid var(--border);
+            padding: 17px;
+            border-radius: 10px;
+        }
+        
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+        
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .skill-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-list {
+            display: grid;
+            gap: 11px;
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+            min-width: 0;
+        }
+        
+        .skill-name {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        
+        .skill-category {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .tag {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 6px 9px;
+            background: #edf3ff;
+            color: #234eaa;
+        }
+        
+        .tag.missing {
+            background: #fff0f0;
+            color: var(--red);
+        }
+        
+        .tag.matched {
+            background: #e9f8ef;
+            color: var(--green);
+        }
+        
+        .empty {
+            padding: 18px;
+            text-align: center;
+            border: 1px dashed #cbd5e1;
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .student-skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        
+        .student-skill {
+            padding: 13px;
+            border-radius: 9px;
+            background: #f8faff;
+            border: 1px solid var(--border);
+        }
+        
+        .student-skill strong {
+            display: block;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+        
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 700px) {
+            header {
+                padding: 16px 20px;
+            }
+            main {
+                margin-top: 25px;
+                padding: 0 14px 25px;
+            }
+            .card {
+                padding: 18px;
+            }
+            .score-layout {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+            .skill-columns {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .student-skill-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .form-group {
+                min-width: 100%;
+            }
+            .form-row button {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .student-skill-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">Academia–Industry Portal</div>
+
+        <nav aria-label="Main navigation">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">My Profile</a>
+            <a href="/roadmap">Roadmap</a>
+            <a href="/skill-mapping">Skill Mapping</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-heading">
+            <h1>AI-Powered Skill Mapping</h1>
+            <p>
+                Compare your saved skills with industry career requirements and identify the skills you need to learn next.
+            </p>
+        </section>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <section class="card">
+            <h2>Choose Your Career</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="careerRole">Select Career Role</label>
+                    <select id="careerRole">
+                        <option value="">Loading career roles...</option>
+                    </select>
+                </div>
+
+                <button id="analyzeBtn" type="button" disabled>
+                    Analyze My Skills
+                </button>
+            </div>
+
+            <p class="muted">
+                Your saved profile skills will be compared with the required skills for the selected career.
+            </p>
+        </section>
+
+        <section id="results" class="results" aria-live="polite">
+            <section class="card">
+                <h2 id="resultTitle">Your Skill Match</h2>
+
+                <div class="score-layout">
+                    <div class="score-circle">
+                        <strong id="score">0%</strong>
+                        <span>Skill Match</span>
+                    </div>
+
+                    <div>
+                        <p id="roleDescription" class="muted"></p>
+                        <div class="progress-track">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="scoreExplanation" class="muted"></p>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <strong id="requiredCount">0</strong>
+                        <span>Required Skills</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong id="matchedCount">0</strong>
+                        <span>Matched Skills</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong id="missingCount">0</strong>
+                        <span>Skills to Learn</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="skill-columns">
+                <section class="card">
+                    <h2>Matched Skills</h2>
+                    <p class="muted">Skills you already have.</p>
+                    <div id="matchedSkills" class="skill-list"></div>
+                </section>
+
+                <section class="card">
+                    <h2>Missing Skills</h2>
+                    <p class="muted">Skills to focus on for this career.</p>
+                    <div id="missingSkills" class="skill-list"></div>
+                </section>
+            </div>
+
+            <section class="card">
+                <h2>My Saved Skills</h2>
+                <p class="muted">
+                    These skills are loaded from your student profile.
+                </p>
+                <div id="studentSkills" class="student-skill-grid"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        Academia–Industry Collaboration Portal · Skill Mapping Module
+    </footer>
+
+    <script>
+        const roleSelect = document.getElementById("careerRole");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const messageBox = document.getElementById("message");
+        const resultsSection = document.getElementById("results");
+
+        function showMessage(text, type = "info") {
+            messageBox.textContent = text;
+            messageBox.className = "message " + type;
+        }
+
+        function clearMessage() {
+            messageBox.textContent = "";
+            messageBox.className = "message";
+        }
+
+        async function fetchJSON(url) {
+            const response = await fetch(url, {
+                method: "GET",
+                credentials: "same-origin",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.status === 401) {
+                window.location.href = "/login";
+                throw new Error("Please log in to continue.");
+            }
+
+            const data = await response.json();
+
+            if (!response.ok ||
+                !(data.success === true || data.status === "success")
+            ) {
+                throw new Error(
+                    data.message || "Something went wrong. Please try again."
+                );
+            }
+
+            return data;
+        }
+
+        async function loadCareerRoles() {
+            analyzeBtn.disabled = true;
+            roleSelect.innerHTML = "";
+
+            const initialOption = document.createElement("option");
+            initialOption.value = "";
+            initialOption.textContent = "Loading career roles...";
+            roleSelect.appendChild(initialOption);
+
+            try {
+                const data = await fetchJSON("/api/skill-mapping/roles");
+
+                roleSelect.innerHTML = "";
+
+                const placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "Choose a career role";
+                roleSelect.appendChild(placeholder);
+
+                data.roles.forEach((role) => {
+                    const option = document.createElement("option");
+                    option.value = role.id;
+                    option.textContent =
+                        role.role_name + (role.branch ? " (" + role.branch + ")" : "");
+                    roleSelect.appendChild(option);
+                });
+
+                if (data.roles.length === 0) {
+                    showMessage("No career roles are available in the database.", "info");
+                    return;
+                }
+
+                analyzeBtn.disabled = false;
+                clearMessage();
+            } catch (error) {
+                roleSelect.innerHTML = "";
+                const option = document.createElement("option");
+                option.value = "";
+                option.textContent = "Could not load career roles";
+                roleSelect.appendChild(option);
+
+                showMessage(error.message, "error");
+            }
+        }
+
+        function createSkillItem(skill, type) {
+            const item = document.createElement("div");
+            item.className = "skill-item";
+
+            const details = document.createElement("div");
+
+            const name = document.createElement("div");
+            name.className = "skill-name";
+            name.textContent = skill.skill_name || "Unnamed skill";
+
+            const category = document.createElement("div");
+            category.className = "skill-category";
+
+            if (type === "student") {
+                category.textContent =
+                    "Proficiency: " + (skill.proficiency_level || "Not specified");
+            } else {
+                category.textContent =
+                    "Importance: " + (skill.importance || "Not specified");
+            }
+
+            details.appendChild(name);
+            details.appendChild(category);
+
+            const tag = document.createElement("span");
+            tag.className = "tag " + type;
+            tag.textContent = type === "matched" ? "Matched" :
+                type === "missing" ? "Required" :
+                (skill.proficiency_level || "Saved");
+
+            item.appendChild(details);
+            item.appendChild(tag);
+
+            return item;
+        }
+
+        function renderSkillList(containerId, skills, type, emptyText) {
+            const container = document.getElementById(containerId);
+            container.replaceChildren();
+
+            if (!skills || skills.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty";
+                empty.textContent = emptyText;
+                container.appendChild(empty);
+                return;
+            }
+
+            skills.forEach((skill) => {
+                container.appendChild(createSkillItem(skill, type));
+            });
+        }
+
+        function renderStudentSkills(skills) {
+            const container = document.getElementById("studentSkills");
+            container.replaceChildren();
+
+            if (!skills || skills.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty";
+                empty.textContent =
+                    "No saved skills found. Add skills to your profile before analyzing.";
+                container.appendChild(empty);
+                return;
+            }
+
+            skills.forEach((skill) => {
+                const item = document.createElement("div");
+                item.className = "student-skill";
+
+                const name = document.createElement("strong");
+                name.textContent = skill.skill_name;
+
+                const level = document.createElement("span");
+                level.className = "tag";
+                level.textContent = skill.proficiency_level || "Not specified";
+
+                item.appendChild(name);
+                item.appendChild(level);
+                container.appendChild(item);
+            });
+        }
+
+        async function analyzeSkills() {
+            const roleId = roleSelect.value;
+
+            if (!roleId) {
+                showMessage("Please select a career role first.", "error");
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = "Analyzing...";
+            clearMessage();
+
+            try {
+                const data = await fetchJSON(
+                    "/api/skill-mapping/analyze?role_id=" +
+                    encodeURIComponent(roleId)
+                );
+
+                const percentage = Number(data.match_percentage) || 0;
+
+                document.getElementById("resultTitle").textContent =
+                    "Skill Match: " + data.role.role_name;
+
+                document.getElementById("roleDescription").textContent =
+                    data.role.description ||
+                    "Compare your current skills with this career's requirements.";
+
+                document.getElementById("score").textContent =
+                    percentage.toFixed(2).replace(/\.00$/, "") + "%";
+
+                document.getElementById("progressFill").style.width =
+                    Math.max(0, Math.min(100, percentage)) + "%";
+
+                document.getElementById("scoreExplanation").textContent =
+                    "This score is weighted by the importance of required skills. " +
+                    "It measures skill coverage, not your proficiency level.";
+
+
+                document.getElementById("requiredCount").textContent =
+                    data.total_required_skills != null ?
+                    data.total_required_skills :
+                    data.matched_skills.length + data.missing_skills.length;
+
+                document.getElementById("matchedCount").textContent =
+                    data.matched_count != null ?
+                    data.matched_count :
+                    data.matched_skills.length;
+
+                document.getElementById("missingCount").textContent =
+                    data.missing_count != null ?
+                    data.missing_count :
+                    data.missing_skills.length;
+                renderSkillList(
+                    "matchedSkills",
+                    data.matched_skills,
+                    "matched",
+                    "No required skills matched yet."
+                );
+
+                renderSkillList(
+                    "missingSkills",
+                    data.missing_skills,
+                    "missing",
+                    "No missing skills for this career. Great work!"
+                );
+
+                renderStudentSkills(data.student_skills);
+
+                if (data.message) {
+                    showMessage(data.message, "info");
+                }
+
+                resultsSection.style.display = "block";
+                resultsSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            } catch (error) {
+                showMessage(error.message, "error");
+            } finally {
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = "Analyze My Skills";
+            }
+        }
+
+        analyzeBtn.addEventListener("click", analyzeSkills);
+
+        loadCareerRoles();
+    </script>
+</body>
+
+</html>

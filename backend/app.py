@@ -1,12 +1,13 @@
 from flask import Flask, jsonify, send_from_directory, session, redirect
 from backend.routes.profile_routes import profile_bp
 from pathlib import Path
+from backend.routes.dashboard_routes import dashboard_bp
 
 from backend.routes.roadmap_routes import roadmap_bp
 from backend.routes.progress_routes import progress_bp
 from backend.routes.recommendation_routes import recommendation_bp
 from backend.routes.auth_routes import auth_bp
-
+from backend.routes.skill_mapping_routes import skill_mapping_bp
 
 # ============================================================
 # FLASK APP
@@ -35,6 +36,9 @@ app.register_blueprint(progress_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(recommendation_bp)
 app.register_blueprint(profile_bp)
+app.register_blueprint(skill_mapping_bp)
+app.register_blueprint(dashboard_bp)
+
 
 
 # ============================================================
@@ -156,6 +160,19 @@ def career_ai_page():
 
     return send_page("career_ai.html")
 
+
+# ============================================================
+# SKILL MAPPING PAGE
+# ============================================================
+
+@app.route("/skill-mapping")
+def skill_mapping_page():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
+    return send_page("skill_mapping.html")
 
 # ============================================================
 # LOGOUT
