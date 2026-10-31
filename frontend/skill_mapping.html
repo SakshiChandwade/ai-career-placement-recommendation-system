@@ -481,6 +481,27 @@
                 <p class="muted">
                     These skills are loaded from your student profile.
                 </p>
+
+
+                <div class="skill-save-form">
+                    <h3>Add or Update Skills</h3>
+
+                    <label for="skillSelect">Select Skill</label>
+                    <select id="skillSelect">
+                        <option value="">Loading skills...</option>
+                    </select>
+                    <label for="proficiencySelect">Proficiency Level</label>
+                    <select id="proficiencySelect">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Expert">Expert</option> 
+                    </select>
+                    <button type="button" id="addSkillButton">Add Skill</button>
+                    <div id="pendingSkills" aria-live="polite"></div>
+                    <button type="button" id="saveSkillsButton"> Save Skills </button>
+                    <p id="skillSaveMessage" role="status" aria-live="polite"></p>
+                </div>
                 <div id="studentSkills" class="student-skill-grid"></div>
             </section>
         </section>
@@ -490,11 +511,22 @@
         Academia–Industry Collaboration Portal · Skill Mapping Module
     </footer>
 
+
     <script>
         const roleSelect = document.getElementById("careerRole");
         const analyzeBtn = document.getElementById("analyzeBtn");
         const messageBox = document.getElementById("message");
         const resultsSection = document.getElementById("results");
+
+        const skillSelect = document.getElementById("skillSelect");
+        const proficiencySelect = document.getElementById("proficiencySelect");
+        const addSkillButton = document.getElementById("addSkillButton");
+        const saveSkillsButton = document.getElementById("saveSkillsButton");
+        const pendingSkillsContainer = document.getElementById("pendingSkills");
+        const skillSaveMessage = document.getElementById("skillSaveMessage");
+
+        let availableSkills = [];
+        let pendingSkills = [];
 
         function showMessage(text, type = "info") {
             messageBox.textContent = text;
@@ -523,8 +555,7 @@
             const data = await response.json();
 
             if (!response.ok ||
-                !(data.success === true || data.status === "success")
-            ) {
+                !(data.success === true || data.status === "success")) {
                 throw new Error(
                     data.message || "Something went wrong. Please try again."
                 );
@@ -535,46 +566,94 @@
 
         async function loadCareerRoles() {
             analyzeBtn.disabled = true;
-            roleSelect.innerHTML = "";
+            roleSelect.replaceChildren();
 
-            const initialOption = document.createElement("option");
-            initialOption.value = "";
-            initialOption.textContent = "Loading career roles...";
-            roleSelect.appendChild(initialOption);
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Loading career roles...";
+            roleSelect.appendChild(placeholder);
 
             try {
                 const data = await fetchJSON("/api/skill-mapping/roles");
+                roleSelect.replaceChildren();
 
-                roleSelect.innerHTML = "";
+                const firstOption = document.createElement("option");
+                firstOption.value = "";
+                firstOption.textContent = "Choose a career role";
+                roleSelect.appendChild(firstOption);
 
-                const placeholder = document.createElement("option");
-                placeholder.value = "";
-                placeholder.textContent = "Choose a career role";
-                roleSelect.appendChild(placeholder);
-
-                data.roles.forEach((role) => {
+                (data.roles || []).forEach((role) => {
                     const option = document.createElement("option");
                     option.value = role.id;
                     option.textContent =
-                        role.role_name + (role.branch ? " (" + role.branch + ")" : "");
+                        role.role_name +
+                        (role.branch ? " (" + role.branch + ")" : "");
                     roleSelect.appendChild(option);
                 });
 
-                if (data.roles.length === 0) {
-                    showMessage("No career roles are available in the database.", "info");
+                if (!data.roles || data.roles.length === 0) {
+                    showMessage("No career roles are available.", "info");
                     return;
                 }
 
                 analyzeBtn.disabled = false;
                 clearMessage();
             } catch (error) {
-                roleSelect.innerHTML = "";
+                roleSelect.replaceChildren();
                 const option = document.createElement("option");
                 option.value = "";
                 option.textContent = "Could not load career roles";
                 roleSelect.appendChild(option);
-
                 showMessage(error.message, "error");
+            }
+        }
+
+        async function loadAvailableSkills() {
+            skillSelect.replaceChildren();
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Loading skills...";
+            skillSelect.appendChild(placeholder);
+            skillSelect.disabled = true;
+
+            try {
+                const data = await fetchJSON(
+                    "/api/skill-mapping/available-skills"
+                );
+
+                availableSkills = data.skills || [];
+                skillSelect.replaceChildren();
+
+                const firstOption = document.createElement("option");
+                firstOption.value = "";
+                firstOption.textContent = "Choose a skill";
+                skillSelect.appendChild(firstOption);
+
+                availableSkills.forEach((skill) => {
+                    const option = document.createElement("option");
+                    option.value = skill.id;
+                    option.textContent =
+                        skill.skill_name +
+                        (skill.category ? " (" + skill.category + ")" : "");
+                    skillSelect.appendChild(option);
+                });
+
+                if (availableSkills.length === 0) {
+                    skillSaveMessage.textContent =
+                        "No skills are available in the database.";
+                } else {
+                    skillSaveMessage.textContent = "";
+                }
+            } catch (error) {
+                skillSelect.replaceChildren();
+                const option = document.createElement("option");
+                option.value = "";
+                option.textContent = "Could not load skills";
+                skillSelect.appendChild(option);
+                skillSaveMessage.textContent = error.message;
+            } finally {
+                skillSelect.disabled = false;
             }
         }
 
@@ -591,26 +670,21 @@
             const category = document.createElement("div");
             category.className = "skill-category";
 
-            if (type === "student") {
-                category.textContent =
-                    "Proficiency: " + (skill.proficiency_level || "Not specified");
-            } else {
-                category.textContent =
-                    "Importance: " + (skill.importance || "Not specified");
-            }
+            category.textContent = type === "student" ?
+                "Proficiency: " + (skill.proficiency_level || "Not specified") :
+                "Importance: " + (skill.importance || "Not specified");
 
-            details.appendChild(name);
-            details.appendChild(category);
+            details.append(name, category);
 
             const tag = document.createElement("span");
             tag.className = "tag " + type;
-            tag.textContent = type === "matched" ? "Matched" :
-                type === "missing" ? "Required" :
+            tag.textContent = type === "matched" ?
+                "Matched" :
+                type === "missing" ?
+                "Required" :
                 (skill.proficiency_level || "Saved");
 
-            item.appendChild(details);
-            item.appendChild(tag);
-
+            item.append(details, tag);
             return item;
         }
 
@@ -631,6 +705,7 @@
             });
         }
 
+
         function renderStudentSkills(skills) {
             const container = document.getElementById("studentSkills");
             container.replaceChildren();
@@ -639,7 +714,7 @@
                 const empty = document.createElement("div");
                 empty.className = "empty";
                 empty.textContent =
-                    "No saved skills found. Add skills to your profile before analyzing.";
+                    "No saved skills found. Add skills before analyzing.";
                 container.appendChild(empty);
                 return;
             }
@@ -655,11 +730,76 @@
                 level.className = "tag";
                 level.textContent = skill.proficiency_level || "Not specified";
 
-                item.appendChild(name);
-                item.appendChild(level);
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.textContent = "Delete";
+                deleteButton.style.backgroundColor = "#c43232";
+                deleteButton.style.marginTop = "12px";
+
+                deleteButton.addEventListener("click", async() => {
+                    const confirmed = window.confirm(
+                        'Are you sure you want to delete "' +
+                        skill.skill_name + '" from your saved skills?'
+                    );
+
+                    if (!confirmed) {
+                        return;
+                    }
+
+                    deleteButton.disabled = true;
+                    deleteButton.textContent = "Deleting...";
+
+                    try {
+                        const response = await fetch(
+                            "/api/skill-mapping/skills/" +
+                            encodeURIComponent(skill.id), {
+                                method: "DELETE",
+                                credentials: "same-origin",
+                                headers: {
+                                    "Accept": "application/json"
+                                }
+                            }
+                        );
+
+                        const data = await response.json();
+
+                        if (response.status === 401) {
+                            window.location.href = "/login";
+                            return;
+                        }
+
+                        if (!response.ok || data.status !== "success") {
+                            throw new Error(
+                                data.message || "Unable to delete skill."
+                            );
+                        }
+
+                        const skillMessage =
+                            document.getElementById("skillSaveMessage");
+
+                        skillMessage.textContent =
+                            "Skill deleted successfully.";
+
+                        if (roleSelect.value) {
+                            await analyzeSkills();
+                        } else {
+                            item.remove();
+                        }
+                    } catch (error) {
+                        document.getElementById(
+                            "skillSaveMessage"
+                        ).textContent = error.message;
+
+                        deleteButton.disabled = false;
+                        deleteButton.textContent = "Delete";
+                    }
+                });
+
+                item.append(name, level, deleteButton);
                 container.appendChild(item);
             });
         }
+
 
         async function analyzeSkills() {
             const roleId = roleSelect.value;
@@ -686,7 +826,7 @@
 
                 document.getElementById("roleDescription").textContent =
                     data.role.description ||
-                    "Compare your current skills with this career's requirements.";
+                    "Compare your skills with this career's requirements.";
 
                 document.getElementById("score").textContent =
                     percentage.toFixed(2).replace(/\.00$/, "") + "%";
@@ -695,24 +835,25 @@
                     Math.max(0, Math.min(100, percentage)) + "%";
 
                 document.getElementById("scoreExplanation").textContent =
-                    "This score is weighted by the importance of required skills. " +
-                    "It measures skill coverage, not your proficiency level.";
-
+                    "This score is weighted by required skill importance. " +
+                    "It measures skill coverage, not proficiency level.";
 
                 document.getElementById("requiredCount").textContent =
                     data.total_required_skills != null ?
                     data.total_required_skills :
-                    data.matched_skills.length + data.missing_skills.length;
+                    (data.matched_skills || []).length +
+                    (data.missing_skills || []).length;
 
                 document.getElementById("matchedCount").textContent =
                     data.matched_count != null ?
                     data.matched_count :
-                    data.matched_skills.length;
+                    (data.matched_skills || []).length;
 
                 document.getElementById("missingCount").textContent =
                     data.missing_count != null ?
                     data.missing_count :
-                    data.missing_skills.length;
+                    (data.missing_skills || []).length;
+
                 renderSkillList(
                     "matchedSkills",
                     data.matched_skills,
@@ -729,11 +870,12 @@
 
                 renderStudentSkills(data.student_skills);
 
+                resultsSection.style.display = "block";
+
                 if (data.message) {
                     showMessage(data.message, "info");
                 }
 
-                resultsSection.style.display = "block";
                 resultsSection.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
@@ -746,10 +888,146 @@
             }
         }
 
+        function renderPendingSkills() {
+            pendingSkillsContainer.replaceChildren();
+
+            if (pendingSkills.length === 0) {
+                const message = document.createElement("p");
+                message.textContent = "No skills added yet.";
+                pendingSkillsContainer.appendChild(message);
+                return;
+            }
+
+            pendingSkills.forEach((item, index) => {
+                const row = document.createElement("div");
+                row.className = "skill-item";
+
+                const skill = availableSkills.find(
+                    (candidate) => Number(candidate.id) === item.skill_id
+                );
+
+                const label = document.createElement("span");
+                label.textContent =
+                    (skill ? skill.skill_name : "Skill") +
+                    " — " + item.proficiency_level;
+
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.textContent = "Remove";
+
+                removeButton.addEventListener("click", () => {
+                    pendingSkills.splice(index, 1);
+                    renderPendingSkills();
+                });
+
+                row.append(label, removeButton);
+                pendingSkillsContainer.appendChild(row);
+            });
+        }
+
+        addSkillButton.addEventListener("click", () => {
+            const skillId = Number(skillSelect.value);
+
+            if (!skillId) {
+                skillSaveMessage.textContent = "Please select a skill.";
+                return;
+            }
+
+            const existing = pendingSkills.find(
+                (item) => item.skill_id === skillId
+            );
+
+            if (existing) {
+                existing.proficiency_level = proficiencySelect.value;
+            } else {
+                pendingSkills.push({
+                    skill_id: skillId,
+                    proficiency_level: proficiencySelect.value
+                });
+            }
+
+            skillSaveMessage.textContent = "";
+            renderPendingSkills();
+        });
+
+        saveSkillsButton.addEventListener("click", async() => {
+            if (pendingSkills.length === 0) {
+                skillSaveMessage.textContent =
+                    "Please add at least one skill before saving.";
+                return;
+            }
+
+            saveSkillsButton.disabled = true;
+            addSkillButton.disabled = true;
+            skillSaveMessage.textContent = "Saving skills...";
+
+            try {
+                const response = await fetch("/api/skill-mapping/skills", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        skills: pendingSkills.map((item) => ({
+                            skill_id: item.skill_id,
+                            proficiency_level: item.proficiency_level
+                        }))
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/login";
+                    return;
+                }
+
+                if (!response.ok || data.status !== "success") {
+                    throw new Error(
+                        data.message || "Unable to save skills."
+                    );
+                }
+
+                pendingSkills = [];
+                renderPendingSkills();
+
+                skillSaveMessage.textContent =
+                    "Skills saved successfully.";
+
+                if (roleSelect.value) {
+                    await analyzeSkills();
+                    skillSaveMessage.textContent =
+                        "Skills saved successfully.";
+                } else {
+                    skillSaveMessage.textContent =
+                        "Skills saved successfully. Select a career role " +
+                        "and click Analyze My Skills to refresh your skill match.";
+                }
+            } catch (error) {
+                skillSaveMessage.textContent = error.message;
+            } finally {
+                saveSkillsButton.disabled = false;
+                addSkillButton.disabled = false;
+            }
+        });
+
         analyzeBtn.addEventListener("click", analyzeSkills);
 
+        renderPendingSkills();
         loadCareerRoles();
+        loadAvailableSkills();
     </script>
+
 </body>
+
+</html>
+
+</html>
+
+</html>
+
+</html>
 
 </html>
