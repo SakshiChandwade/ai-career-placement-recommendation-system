@@ -8,6 +8,8 @@ from backend.routes.progress_routes import progress_bp
 from backend.routes.recommendation_routes import recommendation_bp
 from backend.routes.auth_routes import auth_bp
 from backend.routes.skill_mapping_routes import skill_mapping_bp
+from backend.routes.job_routes import job_bp
+from backend.routes.resume_routes import resume_bp
 
 # ============================================================
 # FLASK APP
@@ -38,8 +40,8 @@ app.register_blueprint(recommendation_bp)
 app.register_blueprint(profile_bp)
 app.register_blueprint(skill_mapping_bp)
 app.register_blueprint(dashboard_bp)
-
-
+app.register_blueprint(job_bp)
+app.register_blueprint(resume_bp)
 
 # ============================================================
 # HOME
@@ -174,6 +176,45 @@ def skill_mapping_page():
 
     return send_page("skill_mapping.html")
 
+
+# ============================================================
+# JOBS PAGE
+# ============================================================
+
+@app.route("/jobs")
+def jobs_page():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
+    return send_page("jobs.html")
+
+
+# ============================================================
+# MY JOBS PAGE
+# ============================================================
+
+@app.route("/my-jobs")
+def my_jobs_page():
+
+    # User must be logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
+    return send_page("my_jobs.html")
+
+# ============================================================
+# RESUME ANALYZER PAGE
+# ============================================================
+
+@app.route("/resume")
+def resume_analyzer_page():
+
+    if "user_id" not in session:
+        return redirect("/login")
+
+    return send_page("resume_analyzer.html")
 # ============================================================
 # LOGOUT
 # ============================================================

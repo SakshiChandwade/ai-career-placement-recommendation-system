@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Academia–Industry Portal</title>
+
+    <style>
+         :root {
+            --primary: #2563eb;
+            --sidebar: #111827;
+            --background: #f4f7fb;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+        
+        button {
+            font: inherit;
+        }
+        
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 10;
+            width: 245px;
+            padding: 24px 15px;
+            overflow-y: auto;
+            background: var(--sidebar);
+            color: white;
+        }
+        
+        .logo {
+            padding: 8px 12px 28px;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+        
+        .logo span {
+            color: #60a5fa;
+        }
+        
+        .nav-title {
+            margin: 18px 12px 9px;
+            color: #9ca3af;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0;
+            padding: 12px;
+            border-radius: 9px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .main {
+            min-width: 0;
+            margin-left: 245px;
+        }
+        
+        .topbar {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .topbar h2 {
+            font-size: 20px;
+        }
+        
+        .user-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .avatar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        #miniName {
+            display: block;
+            max-width: 190px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .role-label {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .content {
+            max-width: 1600px;
+            margin: auto;
+            padding: 28px;
+        }
+        
+        .welcome {
+            margin-bottom: 23px;
+            padding: 27px 30px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+        }
+        
+        .welcome h1 {
+            margin-bottom: 9px;
+            font-size: 26px;
+        }
+        
+        .welcome p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .stats-card {
+            margin-bottom: 23px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: white;
+        }
+        
+        .stats-card small {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .stats-card h2 {
+            color: var(--primary);
+            font-size: 27px;
+        }
+        
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .section-heading h2 {
+            font-size: 18px;
+        }
+        
+        .results-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .job-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+        
+        .job-card {
+            min-width: 0;
+            padding: 21px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+            transition: .2s;
+        }
+        
+        .job-card:hover {
+            border-color: #bfdbfe;
+            transform: translateY(-2px);
+        }
+        
+        .job-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+        
+        .company-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 47px;
+            height: 47px;
+            flex-shrink: 0;
+            border-radius: 11px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .job-heading {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .job-heading h3 {
+            margin-bottom: 6px;
+            font-size: 16px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        
+        .job-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .job-badge {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 11px;
+        }
+        
+        .job-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .meta-item {
+            padding: 11px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        
+        .meta-item small {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+        
+        .meta-item strong {
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+        
+        .job-description {
+            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        
+        .job-date {
+            margin-bottom: 15px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+        
+        .job-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            padding-top: 14px;
+            border-top: 1px solid #edf0f5;
+        }
+        
+        .remove-btn,
+        .apply-btn {
+            min-height: 40px;
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .remove-btn {
+            border: 1px solid #fecaca;
+            background: white;
+            color: #dc2626;
+        }
+        
+        .remove-btn:hover:not(:disabled) {
+            background: #fee2e2;
+        }
+        
+        .apply-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .apply-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        button:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+        
+        .empty-state,
+        .loading-state,
+        .error-state {
+            grid-column: 1 / -1;
+            padding: 35px 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        
+        .error-state {
+            color: #b91c1c;
+        }
+        
+        .browse-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .footer {
+            padding: 25px 10px 10px;
+            color: #94a3b8;
+            font-size: 11px;
+            text-align: center;
+        }
+        
+        @media (max-width: 1150px) {
+            .job-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 66px;
+                padding: 15px 7px;
+            }
+            .logo {
+                padding: 10px 0 25px;
+                font-size: 0;
+                text-align: center;
+            }
+            .logo::after {
+                content: "AI";
+                color: #60a5fa;
+                font-size: 21px;
+            }
+            .nav-title,
+            .nav a span:not(.nav-icon) {
+                display: none;
+            }
+            .nav a {
+                justify-content: center;
+                padding: 12px 4px;
+            }
+            .main {
+                margin-left: 66px;
+            }
+            .topbar {
+                padding: 14px;
+            }
+            .topbar h2 {
+                font-size: 16px;
+            }
+            #miniName {
+                max-width: 100px;
+                font-size: 12px;
+            }
+            .content {
+                padding: 14px;
+            }
+            .welcome {
+                padding: 22px;
+            }
+            .welcome h1 {
+                font-size: 21px;
+            }
+            .job-card {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 430px) {
+            .job-meta {
+                grid-template-columns: 1fr 1fr;
+            }
+            .job-actions>* {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Academia–Industry<br>
+            <span>Collaboration Portal</span>
+        </div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <nav class="nav">
+
+            <a href="/dashboard">
+                <span class="nav-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/profile">
+                <span class="nav-icon">👤</span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="/skill-mapping">
+                <span class="nav-icon">🧠</span>
+                <span>Skill Mapping</span>
+            </a>
+
+            <a href="/career-ai">
+                <span class="nav-icon">🎯</span>
+                <span>Career Recommendation</span>
+            </a>
+
+            <a href="/resume">
+                <span class="nav-icon">📄</span>
+                <span>Resume Analyzer</span>
+            </a>
+
+            <a href="/jobs">
+                <span class="nav-icon">💼</span>
+                <span>Jobs & Internships</span>
+            </a>
+
+            <a href="/my-jobs" class="active">
+                <span class="nav-icon">📋</span>
+                <span>My Applications</span>
+            </a>
+
+            <a href="/roadmap">
+                <span class="nav-icon">🗺️</span>
+                <span>Learning Roadmap</span>
+            </a>
+
+            <div class="nav-title">Account</div>
+
+            <a href="/logout">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>My Applications</h2>
+
+            <div class="user-mini">
+                <div class="avatar" id="avatar">S</div>
+
+                <div>
+                    <b id="miniName">Loading...</b>
+                    <small class="role-label">Student</small>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <section class="welcome">
+                <h1>My Saved Jobs 📋</h1>
+
+                <p>
+                    Manage your saved job opportunities and internships. Keep track of opportunities that match your career goals.
+                </p>
+            </section>
+
+            <section class="stats-card">
+
+                <small>Total Saved Opportunities</small>
+
+                <h2 id="totalSaved">0</h2>
+
+            </section>
+
+            <section>
+
+                <div class="section-heading">
+
+                    <h2>🔖 Your Saved Opportunities</h2>
+
+                    <span class="results-count" id="resultsCount">
+                        Loading...
+                    </span>
+
+                </div>
+
+                <div class="job-list" id="jobList" aria-live="polite">
+
+                    <p class="loading-state">
+                        Loading your saved jobs...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                AI-Powered Academia–Industry Collaboration Portal © 2026
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        const elements = {
+            miniName: document.getElementById("miniName"),
+            avatar: document.getElementById("avatar"),
+            totalSaved: document.getElementById("totalSaved"),
+            resultsCount: document.getElementById("resultsCount"),
+            jobList: document.getElementById("jobList")
+        };
+
+        function showStudentName(name) {
+            const displayName =
+                typeof name === "string" && name.trim() ?
+                name.trim() :
+                "Student";
+
+            elements.miniName.textContent = displayName;
+
+            elements.avatar.textContent =
+                displayName.charAt(0).toUpperCase();
+        }
+
+        function showMessage(message, className) {
+            elements.jobList.replaceChildren();
+
+            const paragraph = document.createElement("p");
+            paragraph.className = className;
+            paragraph.textContent = message;
+
+            elements.jobList.appendChild(paragraph);
+        }
+
+        function formatDate(value) {
+            if (!value) return "Date unavailable";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return "Date unavailable";
+            }
+
+            return date.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        function createMeta(label, value) {
+            const item = document.createElement("div");
+            item.className = "meta-item";
+
+            const small = document.createElement("small");
+            small.textContent = label;
+
+            const strong = document.createElement("strong");
+            strong.textContent = value || "Not specified";
+
+            item.append(small, strong);
+
+            return item;
+        }
+
+        function getSafeApplicationUrl(value) {
+            if (!value) return null;
+
+            try {
+                const url = new URL(value, window.location.origin);
+
+                if (!["http:", "https:"].includes(url.protocol)) {
+                    return null;
+                }
+
+                return url.href;
+
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function renderJobs(jobs) {
+            elements.jobList.replaceChildren();
+
+            elements.totalSaved.textContent = jobs.length;
+
+            elements.resultsCount.textContent =
+                `${jobs.length} saved opportunity/opportunities`;
+
+            if (!jobs.length) {
+                showMessage(
+                    "You have not saved any jobs yet. Explore opportunities and save jobs that interest you.",
+                    "empty-state"
+                );
+
+                const browseLink = document.createElement("a");
+                browseLink.href = "/jobs";
+                browseLink.className = "browse-link";
+                browseLink.textContent = "Explore Jobs";
+
+                elements.jobList.appendChild(browseLink);
+                return;
+            }
+
+            jobs.forEach(job => {
+
+                const card = document.createElement("article");
+                card.className = "job-card";
+
+                // Header
+                const header = document.createElement("div");
+                header.className = "job-header";
+
+                const icon = document.createElement("div");
+                icon.className = "company-icon";
+
+                const company = job.company_name || "Company";
+
+                icon.textContent =
+                    company.trim().charAt(0).toUpperCase();
+
+                const heading = document.createElement("div");
+                heading.className = "job-heading";
+
+                const title = document.createElement("h3");
+                title.textContent =
+                    job.job_title || "Job Opportunity";
+
+                const companyText = document.createElement("p");
+                companyText.textContent = company;
+
+                heading.append(title, companyText);
+                header.append(icon, heading);
+
+                // Job type
+                const badge = document.createElement("span");
+                badge.className = "job-badge";
+                badge.textContent = job.job_type || "Opportunity";
+
+                // Job details
+                const meta = document.createElement("div");
+                meta.className = "job-meta";
+
+                meta.append(
+                    createMeta("📍 LOCATION", job.location),
+                    createMeta("💰 SALARY", job.salary),
+                    createMeta("🎓 EXPERIENCE", job.experience_required),
+                    createMeta("💼 JOB TYPE", job.job_type)
+                );
+
+                // Description
+                const description = document.createElement("p");
+                description.className = "job-description";
+
+                description.textContent =
+                    job.description || "No description available.";
+
+                // Saved date
+                const date = document.createElement("p");
+                date.className = "job-date";
+
+                date.textContent =
+                    "Saved on: " + formatDate(job.saved_at);
+
+                // Action buttons
+                const actions = document.createElement("div");
+                actions.className = "job-actions";
+
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "remove-btn";
+                removeButton.textContent = "✕ Remove Saved Job";
+
+                removeButton.addEventListener("click", () => {
+                    removeSavedJob(job.id, removeButton);
+                });
+
+                actions.appendChild(removeButton);
+
+                const applyLink = document.createElement("a");
+                applyLink.className = "apply-btn";
+                applyLink.textContent = "Apply Now ↗";
+
+                const applicationUrl =
+                    getSafeApplicationUrl(job.application_url);
+
+                if (applicationUrl) {
+                    applyLink.href = applicationUrl;
+                    applyLink.target = "_blank";
+                    applyLink.rel = "noopener noreferrer";
+                } else {
+                    applyLink.href = "#";
+
+                    applyLink.addEventListener("click", event => {
+                        event.preventDefault();
+
+                        alert(
+                            "Application link is not available for this job."
+                        );
+                    });
+                }
+
+                actions.appendChild(applyLink);
+
+                card.append(
+                    header,
+                    badge,
+                    meta,
+                    description,
+                    date,
+                    actions
+                );
+
+                elements.jobList.appendChild(card);
+            });
+        }
+
+        // Load logged-in student name
+        async function loadStudentName() {
+            const response = await fetch("/api/dashboard", {
+                credentials: "same-origin",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.status === 401) {
+                window.location.replace("/login");
+                throw new Error("Login required.");
+            }
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                showStudentName(
+                    data.student && data.student.full_name
+                );
+            }
+        }
+
+        // Load saved jobs from backend
+        async function loadSavedJobs() {
+            showMessage(
+                "Loading your saved opportunities...",
+                "loading-state"
+            );
+
+            const response = await fetch("/api/my-jobs", {
+                method: "GET",
+                credentials: "same-origin",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.status === 401) {
+                window.location.replace("/login");
+                return;
+            }
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to load saved jobs."
+                );
+            }
+
+            const jobs = Array.isArray(data.jobs) ?
+                data.jobs :
+                [];
+
+            renderJobs(jobs);
+        }
+
+        // Remove saved job
+        async function removeSavedJob(jobId, button) {
+
+            const confirmed = confirm(
+                "Are you sure you want to remove this saved job?"
+            );
+
+            if (!confirmed) return;
+
+            button.disabled = true;
+            button.textContent = "Removing...";
+
+            try {
+
+                const response = await fetch(
+                    `/api/my-jobs/${encodeURIComponent(jobId)}`, {
+                        method: "DELETE",
+                        credentials: "same-origin",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (response.status === 401) {
+                    window.location.replace("/login");
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to remove saved job."
+                    );
+                }
+
+                alert(
+                    data.message || "Saved job removed successfully."
+                );
+
+                await loadSavedJobs();
+
+            } catch (error) {
+
+                console.error("Remove saved job error:", error);
+
+                button.disabled = false;
+                button.textContent = "✕ Remove Saved Job";
+
+                alert(
+                    error.message || "Unable to remove saved job."
+                );
+            }
+        }
+
+        // Initialize page
+        async function initializePage() {
+            try {
+
+                await loadStudentName();
+
+                await loadSavedJobs();
+
+            } catch (error) {
+
+                console.error("My Applications page error:", error);
+
+                showMessage(
+                    error.message ||
+                    "Unable to load your saved jobs.",
+                    "error-state"
+                );
+
+                elements.resultsCount.textContent = "Loading failed";
+                elements.totalSaved.textContent = "0";
+            }
+        }
+
+        initializePage();
+    </script>
+
+</body>
+
+</html>
