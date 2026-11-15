@@ -465,11 +465,134 @@
             color: #91a0b4;
             font-style: italic;
         }
+        /* PROFILE UPDATE PREVIEW */
         
-        @media(max-width: 700px) {
-            .analysis-grid {
-                grid-template-columns: 1fr;
-            }
+        .profile-preview {
+            display: none;
+            margin: 25px 0;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #f8faff;
+        }
+        
+        .profile-preview h2 {
+            color: var(--dark);
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+        
+        .preview-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        
+        .profile-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+        
+        .preview-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 16px;
+            min-width: 0;
+        }
+        
+        .preview-card h3 {
+            color: var(--dark);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .preview-field {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            overflow-wrap: anywhere;
+        }
+        
+        .preview-field:last-child {
+            border-bottom: none;
+        }
+        
+        .preview-field strong {
+            display: block;
+            color: var(--dark);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .preview-field span {
+            color: #52647b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .preview-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .confirm-btn,
+        .cancel-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 19px;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+        
+        .confirm-btn {
+            background: #16834a;
+            color: white;
+        }
+        
+        .confirm-btn:hover {
+            background: #11683a;
+        }
+        
+        .cancel-btn {
+            background: #e9eef5;
+            color: #40516a;
+        }
+        
+        .cancel-btn:hover {
+            background: #dce4ee;
+        }
+        
+        .confirm-btn:disabled,
+        .cancel-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+        
+        .preview-status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .preview-status.success {
+            display: block;
+            background: #eaf8ef;
+            color: #187344;
+        }
+        
+        .preview-status.error {
+            display: block;
+            background: #fff0f0;
+            color: #b42318;
         }
         
         .footer {
@@ -489,6 +612,20 @@
             }
             .info-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+        
+        @media(max-width: 700px) {
+            .analysis-grid,
+            .profile-preview-grid {
+                grid-template-columns: 1fr;
+            }
+            .preview-actions {
+                flex-direction: column;
+            }
+            .confirm-btn,
+            .cancel-btn {
+                width: 100%;
             }
         }
         
@@ -535,17 +672,10 @@
 </head>
 
 <body>
-
     <div class="layout">
-
         <aside class="sidebar">
-
-            <div class="brand">
-                ACADEMIA <span>CONNECT</span>
-            </div>
-
+            <div class="brand">ACADEMIA <span>CONNECT</span></div>
             <div class="nav-label">MAIN MENU</div>
-
             <a href="/dashboard" class="nav-link">▦ Dashboard</a>
             <a href="/profile" class="nav-link">♙ My Profile</a>
             <a href="/skill-mapping" class="nav-link">✧ Skill Mapping</a>
@@ -554,112 +684,73 @@
             <a href="/jobs" class="nav-link">▣ Jobs & Internships</a>
             <a href="/my-jobs" class="nav-link">▧ My Applications</a>
             <a href="/resume" class="nav-link active">▤ Resume Analyzer</a>
-
             <div class="nav-label" style="margin-top:25px;">ACCOUNT</div>
             <a href="/logout" class="nav-link">↪ Logout</a>
-
         </aside>
 
         <main class="main">
-
             <header class="topbar">
-
-                <div class="topbar-title">
-                    Student Portal / Resume Analyzer
-                </div>
-
+                <div class="topbar-title">Student Portal / Resume Analyzer</div>
                 <div class="profile">
                     <div class="avatar">S</div>
                     Student Portal
                 </div>
-
             </header>
 
             <section class="content">
-
-                <div class="breadcrumb">
-                    Dashboard / Resume Analyzer
-                </div>
+                <div class="breadcrumb">Dashboard / Resume Analyzer</div>
 
                 <div class="heading">
-
                     <div>
                         <h1>AI Resume Analyzer</h1>
-                        <p>
-                            Upload your resume and let AI-powered tools help prepare your career profile.
-                        </p>
+                        <p>Upload your resume and let resume analysis tools help prepare your career profile.</p>
                     </div>
-
                     <div class="ai-tag">✦ AI POWERED MODULE</div>
-
                 </div>
 
                 <div class="info-grid">
-
                     <div class="info-card">
                         <div class="info-icon">📄</div>
                         <h3>Resume Extraction</h3>
                         <p>Extract information and text from your PDF resume.</p>
                     </div>
-
                     <div class="info-card">
                         <div class="info-icon">✧</div>
                         <h3>Skill Analysis</h3>
                         <p>Prepare your resume data for technical skill analysis.</p>
                     </div>
-
                     <div class="info-card">
                         <div class="info-icon">🎯</div>
                         <h3>Career Opportunities</h3>
                         <p>Build the foundation for relevant jobs and internships.</p>
                     </div>
-
                 </div>
 
                 <div class="card">
-
                     <div class="card-heading">Upload Your Resume</div>
-
                     <div class="card-subtitle">
                         Upload your latest resume to begin the resume extraction process. Supported format: PDF | Maximum size: 10 MB
                     </div>
 
                     <form id="resumeForm">
-
                         <div class="drop-zone" id="dropZone">
-
                             <div class="upload-icon">☁</div>
-
                             <h3>Drag & Drop Your Resume Here</h3>
-
-                            <p>
-                                or <span class="browse">Browse Files</span> from your computer
-                            </p>
-
+                            <p>or <span class="browse">Browse Files</span> from your computer</p>
                             <p>PDF files only · Maximum 10 MB</p>
-
                             <input type="file" id="resumeFile" class="file-input" name="resume" accept=".pdf,application/pdf" required>
-
                         </div>
-
                         <div class="file-info" id="fileInfo"></div>
-
                         <div class="actions">
-
                             <button type="submit" id="uploadButton" class="upload-btn">
-                            Upload & Extract Resume →
-                        </button>
-
+                                Upload & Extract Resume →
+                            </button>
                         </div>
-
                     </form>
-
                     <div id="message" role="status" aria-live="polite"></div>
-
                 </div>
 
                 <div class="card result-box" id="resultBox">
-
                     <div class="result-header">
                         <h2>Resume Extraction Results</h2>
                         <span class="result-label">✓ Extraction Complete</span>
@@ -667,78 +758,87 @@
 
                     <div class="file-name" id="fileName"></div>
 
-                    <!-- STRUCTURED RESUME ANALYSIS -->
-
                     <div id="analysisSection" class="analysis-section" style="display:none;">
-
                         <h2 class="analysis-heading">Structured Resume Analysis</h2>
-
                         <div class="analysis-grid">
-
                             <div class="analysis-card">
                                 <h3>Personal Details</h3>
                                 <div id="personalDetails"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Education Details</h3>
                                 <div id="educationDetails"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Technical Skills</h3>
                                 <div id="technicalSkills"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Projects</h3>
                                 <div id="projectDetails"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Coursework</h3>
                                 <div id="courseworkDetails"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Certifications</h3>
                                 <div id="certificationDetails"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Career Interests</h3>
                                 <div id="careerDetails"></div>
                             </div>
-
                             <div class="analysis-card">
                                 <h3>Experience Classification</h3>
                                 <div id="experienceDetails"></div>
                             </div>
-
                         </div>
-
                         <div class="analysis-card" style="margin-top:15px;">
                             <h3>Needs Review</h3>
                             <div id="reviewDetails"></div>
                         </div>
-
                     </div>
-                    <h3 style="font-size:14px;margin-bottom:12px;">
-                        Extracted Resume Content
-                    </h3>
 
+                    <!-- PROFILE UPDATE PREVIEW -->
+                    <section id="profilePreview" class="profile-preview">
+                        <h2>Review Profile Changes</h2>
+                        <p class="preview-description">
+                            Compare your current profile with the information extracted from your resume. Your profile will change only after you select Confirm & Update Profile. Empty extracted values will not overwrite existing profile information.
+                        </p>
+
+                        <div class="profile-preview-grid">
+                            <div class="preview-card">
+                                <h3>Current Profile</h3>
+                                <div id="existingProfileDetails"></div>
+                            </div>
+                            <div class="preview-card">
+                                <h3>Proposed Profile from Resume</h3>
+                                <div id="proposedProfileDetails"></div>
+                            </div>
+                        </div>
+
+                        <div class="preview-status" id="previewStatus" role="status" aria-live="polite"></div>
+
+                        <div class="preview-actions" id="previewActions">
+                            <button type="button" class="cancel-btn" id="cancelUpdateButton">
+                                Cancel
+                            </button>
+                            <button type="button" class="confirm-btn" id="confirmUpdateButton">
+                                Confirm & Update Profile
+                            </button>
+                        </div>
+                    </section>
+
+                    <h3 style="font-size:14px;margin-bottom:12px;">Extracted Resume Content</h3>
                     <pre id="extractedText"></pre>
-
                 </div>
 
                 <div class="footer">
                     Academia Connect · AI-Powered Academia-Industry Collaboration Portal
                 </div>
-
             </section>
-
         </main>
-
     </div>
 
     <script>
@@ -751,17 +851,24 @@
         const resultBox = document.getElementById("resultBox");
         const extractedText = document.getElementById("extractedText");
         const fileName = document.getElementById("fileName");
-
         const analysisSection = document.getElementById("analysisSection");
+
+        const profilePreview = document.getElementById("profilePreview");
+        const existingProfileDetails = document.getElementById("existingProfileDetails");
+        const proposedProfileDetails = document.getElementById("proposedProfileDetails");
+        const confirmUpdateButton = document.getElementById("confirmUpdateButton");
+        const cancelUpdateButton = document.getElementById("cancelUpdateButton");
+        const previewStatus = document.getElementById("previewStatus");
+        const previewActions = document.getElementById("previewActions");
+
+        let pendingResumeId = null;
 
         function createTextElement(tag, text, className = "") {
             const element = document.createElement(tag);
-            element.textContent = text || "Not available";
-
-            if (className) {
-                element.className = className;
-            }
-
+            element.textContent = text === null || text === undefined || text === "" ?
+                "Not available" :
+                String(text);
+            if (className) element.className = className;
             return element;
         }
 
@@ -779,10 +886,8 @@
             Object.entries(fields).forEach(([label, value]) => {
                 const p = document.createElement("p");
                 const strong = document.createElement("strong");
-
                 strong.textContent = label + ": ";
                 p.append(strong, document.createTextNode(value || "Not found"));
-
                 container.appendChild(p);
             });
         }
@@ -803,10 +908,8 @@
             Object.entries(fields).forEach(([label, value]) => {
                 const p = document.createElement("p");
                 const strong = document.createElement("strong");
-
                 strong.textContent = label + ": ";
                 p.append(strong, document.createTextNode(value || "Not found"));
-
                 container.appendChild(p);
             });
         }
@@ -819,23 +922,17 @@
                 const categoryBox = document.createElement("div");
                 categoryBox.className = "skill-category";
 
-                const heading = createTextElement(
+                categoryBox.appendChild(createTextElement(
                     "strong",
                     category.replaceAll("_", " ").toUpperCase()
-                );
+                ));
 
-                categoryBox.appendChild(heading);
-
-                if (items.length) {
+                if (Array.isArray(items) && items.length) {
                     items.forEach(skill => {
-                        categoryBox.appendChild(
-                            createTextElement("span", skill, "skill-tag")
-                        );
+                        categoryBox.appendChild(createTextElement("span", skill, "skill-tag"));
                     });
                 } else {
-                    categoryBox.appendChild(
-                        createTextElement("p", "No skills detected", "empty-value")
-                    );
+                    categoryBox.appendChild(createTextElement("p", "No skills detected", "empty-value"));
                 }
 
                 container.appendChild(categoryBox);
@@ -846,37 +943,24 @@
             const container = document.getElementById("projectDetails");
             container.replaceChildren();
 
-            if (!projects || !projects.length) {
-                container.appendChild(
-                    createTextElement("p", "No projects detected.", "empty-value")
-                );
+            if (!Array.isArray(projects) || !projects.length) {
+                container.appendChild(createTextElement("p", "No projects detected.", "empty-value"));
                 return;
             }
 
             projects.forEach(project => {
-                container.appendChild(
-                    createTextElement("p", project.title)
-                );
-
-                container.appendChild(
-                    createTextElement(
-                        "p",
-                        "Technologies: " +
-                        (project.technologies || []).join(", ")
-                    )
-                );
+                container.appendChild(createTextElement("p", project.title));
+                container.appendChild(createTextElement(
+                    "p",
+                    "Technologies: " + (project.technologies || []).join(", ")
+                ));
 
                 const list = document.createElement("ul");
-
                 (project.description || []).forEach(item => {
                     list.appendChild(createTextElement("li", item));
                 });
-
                 container.appendChild(list);
-
-                container.appendChild(
-                    createTextElement("p", "Status: " + project.status)
-                );
+                container.appendChild(createTextElement("p", "Status: " + (project.status || "Not available")));
             });
         }
 
@@ -884,38 +968,24 @@
             const container = document.getElementById(containerId);
             container.replaceChildren();
 
-            if (!items || !items.length) {
-                container.appendChild(
-                    createTextElement("p", "No information detected.", "empty-value")
-                );
+            if (!Array.isArray(items) || !items.length) {
+                container.appendChild(createTextElement("p", "No information detected.", "empty-value"));
                 return;
             }
 
             const list = document.createElement("ul");
-
-            items.forEach(item => {
-                list.appendChild(createTextElement("li", item));
-            });
-
+            items.forEach(item => list.appendChild(createTextElement("li", item)));
             container.appendChild(list);
         }
 
         function renderExperience(experience) {
             const container = document.getElementById("experienceDetails");
             container.replaceChildren();
-
-            container.appendChild(
-                createTextElement("p", experience.type)
-            );
-
-            container.appendChild(
-                createTextElement("p", experience.classification_note)
-            );
+            container.appendChild(createTextElement("p", experience.type));
+            container.appendChild(createTextElement("p", experience.classification_note));
 
             if (experience.needs_review) {
-                container.appendChild(
-                    createTextElement("p", "Please verify this classification.")
-                );
+                container.appendChild(createTextElement("p", "Please verify this classification."));
             }
         }
 
@@ -923,21 +993,18 @@
             const container = document.getElementById("reviewDetails");
             container.replaceChildren();
 
-            if (!items || !items.length) {
-                container.appendChild(
-                    createTextElement("p", "No pending review items.", "empty-value")
-                );
+            if (!Array.isArray(items) || !items.length) {
+                container.appendChild(createTextElement("p", "No pending review items.", "empty-value"));
                 return;
             }
 
             items.forEach(item => {
                 const box = document.createElement("div");
                 box.className = "review-item";
-
-                const title = createTextElement("strong", item.skill);
-                const reason = createTextElement("p", item.reason);
-
-                box.append(title, reason);
+                box.append(
+                    createTextElement("strong", item.skill),
+                    createTextElement("p", item.reason)
+                );
                 container.appendChild(box);
             });
         }
@@ -951,30 +1018,90 @@
             renderEducation(analysis.education || {});
             renderSkills(analysis.skills || {});
             renderProjects(analysis.projects || []);
-
-            renderSimpleList(
-                "courseworkDetails",
-                analysis.coursework || []
-            );
-
-            renderSimpleList(
-                "certificationDetails",
-                analysis.certifications || []
-            );
-
-            renderSimpleList(
-                "careerDetails",
-                analysis.career_interests || []
-            );
-
-            renderExperience(
-                analysis.experience_classification || {}
-            );
-
+            renderSimpleList("courseworkDetails", analysis.coursework || []);
+            renderSimpleList("certificationDetails", analysis.certifications || []);
+            renderSimpleList("careerDetails", analysis.career_interests || []);
+            renderExperience(analysis.experience_classification || {});
             renderReview(analysis.needs_review || []);
 
             analysisSection.style.display = "block";
         }
+
+        // Profile preview helpers
+        const profileFields = [
+            ["Education", "education"],
+            ["Branch", "branch"],
+            ["University", "university"],
+            ["Graduation Year", "graduation_year"],
+            ["CGPA", "cgpa"],
+            ["Projects", "projects"],
+            ["Certifications", "certifications"],
+            ["Career Interests", "interests"]
+        ];
+
+        function formatProfileValue(value) {
+            if (value === null || value === undefined || value === "") {
+                return "Not available";
+            }
+            if (Array.isArray(value)) {
+                return value.length ? value.join(", ") : "Not available";
+            }
+            return String(value);
+        }
+
+        function renderProfileFields(container, profile) {
+            container.replaceChildren();
+            const safeProfile = profile && typeof profile === "object" ? profile : {};
+
+            profileFields.forEach(([label, key]) => {
+                const field = document.createElement("div");
+                field.className = "preview-field";
+
+                const strong = document.createElement("strong");
+                strong.textContent = label;
+
+                const value = document.createElement("span");
+                value.textContent = formatProfileValue(safeProfile[key]);
+
+                field.append(strong, value);
+                container.appendChild(field);
+            });
+        }
+
+        function renderProfilePreview(existingProfile, proposedProfile, resumeId) {
+            if (!resumeId) {
+                throw new Error("Resume ID was not returned. Cannot prepare profile confirmation.");
+            }
+
+            pendingResumeId = resumeId;
+            renderProfileFields(existingProfileDetails, existingProfile);
+            renderProfileFields(proposedProfileDetails, proposedProfile);
+
+            previewStatus.textContent = "";
+            previewStatus.className = "preview-status";
+            previewActions.style.display = "flex";
+            confirmUpdateButton.disabled = false;
+            cancelUpdateButton.disabled = false;
+            confirmUpdateButton.textContent = "Confirm & Update Profile";
+            profilePreview.style.display = "block";
+        }
+
+        function resetPendingPreview() {
+            pendingResumeId = null;
+            profilePreview.style.display = "none";
+            previewStatus.textContent = "";
+            previewStatus.className = "preview-status";
+            confirmUpdateButton.disabled = false;
+            cancelUpdateButton.disabled = false;
+            confirmUpdateButton.textContent = "Confirm & Update Profile";
+        }
+
+        function showPreviewStatus(text, type) {
+            previewStatus.textContent = text;
+            previewStatus.className = "preview-status " + type;
+        }
+
+        // File selection and drag/drop
         dropZone.addEventListener("click", () => resumeFile.click());
 
         resumeFile.addEventListener("change", () => {
@@ -997,7 +1124,6 @@
 
         dropZone.addEventListener("drop", event => {
             const files = event.dataTransfer.files;
-
             if (files.length) {
                 resumeFile.files = files;
                 showSelectedFile(files[0]);
@@ -1006,39 +1132,35 @@
 
         function showSelectedFile(file) {
             if (!file) return;
-
             fileInfo.style.display = "block";
-            fileInfo.textContent =
-                "📄 " + file.name + " · " +
+            fileInfo.textContent = "📄 " + file.name + " · " +
                 (file.size / (1024 * 1024)).toFixed(2) + " MB";
         }
 
         function showMessage(text, type) {
-            message.textContent = text;
+            message.textContent = text || "";
             message.className = type;
             message.style.display = "block";
         }
 
+        // Resume upload
         resumeForm.addEventListener("submit", async event => {
-
             event.preventDefault();
 
             const file = resumeFile.files[0];
-
             message.style.display = "none";
             resultBox.style.display = "none";
             analysisSection.style.display = "none";
+            resetPendingPreview();
 
             if (!file) {
                 showMessage("Please select your resume PDF.", "error");
                 return;
             }
-
             if (!file.name.toLowerCase().endsWith(".pdf")) {
                 showMessage("Only PDF files are allowed.", "error");
                 return;
             }
-
             if (file.size > 10 * 1024 * 1024) {
                 showMessage("Resume must be smaller than 10 MB.", "error");
                 return;
@@ -1051,7 +1173,6 @@
             uploadButton.textContent = "Uploading & Extracting...";
 
             try {
-
                 const response = await fetch("/api/resume/upload", {
                     method: "POST",
                     body: formData
@@ -1063,15 +1184,22 @@
                     throw new Error(data.message || "Resume upload failed.");
                 }
 
-                showMessage(data.message, "success");
-
-                fileName.textContent = "📄 " + data.file_name;
-
-                extractedText.textContent = data.extracted_text;
+                showMessage(data.message || "Resume uploaded and analyzed successfully.", "success");
+                fileName.textContent = "📄 " + (data.file_name || file.name);
+                extractedText.textContent = data.extracted_text || "";
 
                 renderResumeAnalysis(data.analysis);
-
                 resultBox.style.display = "block";
+
+                if (data.requires_confirmation && data.resume_id) {
+                    renderProfilePreview(
+                        data.existing_profile || {},
+                        data.proposed_profile || {},
+                        data.resume_id
+                    );
+                } else {
+                    throw new Error("The server did not return the profile confirmation details.");
+                }
 
                 resultBox.scrollIntoView({
                     behavior: "smooth",
@@ -1079,19 +1207,65 @@
                 });
 
             } catch (error) {
-
-                showMessage(error.message, "error");
-
+                showMessage(error.message || "Something went wrong while uploading the resume.", "error");
             } finally {
-
                 uploadButton.disabled = false;
                 uploadButton.textContent = "Upload & Extract Resume →";
+            }
+        });
 
+        // Confirm profile update
+        confirmUpdateButton.addEventListener("click", async() => {
+            if (!pendingResumeId) {
+                showPreviewStatus("No pending resume confirmation was found. Please upload your resume again.", "error");
+                return;
             }
 
+            confirmUpdateButton.disabled = true;
+            cancelUpdateButton.disabled = true;
+            confirmUpdateButton.textContent = "Updating Profile...";
+
+            try {
+                const response = await fetch(`/api/resume/${encodeURIComponent(pendingResumeId)}/confirm`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Profile update failed.");
+                }
+
+                showPreviewStatus(
+                    data.message || "Your profile has been updated successfully.",
+                    "success"
+                );
+
+                previewActions.style.display = "none";
+                pendingResumeId = null;
+                showMessage("Resume analysis completed and profile update confirmed successfully.", "success");
+
+            } catch (error) {
+                showPreviewStatus(error.message || "Unable to update profile.", "error");
+                confirmUpdateButton.disabled = false;
+                cancelUpdateButton.disabled = false;
+                confirmUpdateButton.textContent = "Confirm & Update Profile";
+            }
+        });
+
+        // Cancel profile update; no confirmation API is called.
+        cancelUpdateButton.addEventListener("click", () => {
+            pendingResumeId = null;
+            profilePreview.style.display = "none";
+            showMessage(
+                "Profile update cancelled. Your existing profile has not been changed.",
+                "success"
+            );
         });
     </script>
-
 </body>
 
 </html>

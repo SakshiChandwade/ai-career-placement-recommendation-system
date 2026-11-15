@@ -1,7 +1,5 @@
 
 from flask import Blueprint, jsonify, request, session, current_app
-from flask import Blueprint
-
 from backend.database import get_db_connection
 
 profile_bp = Blueprint("profile", __name__)
