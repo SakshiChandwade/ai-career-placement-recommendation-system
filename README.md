@@ -254,3 +254,6 @@ The AI-Powered Academia-Industry Collaboration Portal provides a centralized sol
 ---
 
 **Developed as a B.Tech CSE-AIML Final Year Project.**
+https://github.com/SakshiChandwade/ai-career-placement-recommendation-system
+
+
